@@ -13,6 +13,7 @@ public class Main {
                 .addCreateDeckView()
                 .addCreateFlashcardView()
                 .addImportView()
+                .addDefineHighlightedView()
                 .addGetAllDecksUseCase()
                 .addGetDeckUseCase()
                 .addCreateDeckUseCase()

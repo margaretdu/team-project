@@ -5,6 +5,8 @@ import data_access.FileDataAccessObject;
 import entity.DeckFactory;
 import entity.FlashcardFactory;
 import interface_adapter.ViewManagerModel;
+import interface_adapter.define_highlighted.DefineHighlightedController;
+import interface_adapter.define_highlighted.DefineHighlightedPresenter;
 import interface_adapter.define_highlighted.DefineHighlightedViewModel;
 import interface_adapter.create_deck.CreateDeckController;
 import interface_adapter.create_deck.CreateDeckPresenter;
@@ -34,6 +36,9 @@ import use_case.create_deck.CreateDeckOutputBoundary;
 import use_case.create_flashcard.CreateFlashcardInputBoundary;
 import use_case.create_flashcard.CreateFlashcardInteractor;
 import use_case.create_flashcard.CreateFlashcardOutputBoundary;
+import use_case.define_highlighted.DefineHighlightedInputBoundary;
+import use_case.define_highlighted.DefineHighlightedInteractor;
+import use_case.define_highlighted.DefineHighlightedOutputBoundary;
 import use_case.get_all_decks.GetAllDecksInputBoundary;
 import use_case.get_all_decks.GetAllDecksInteractor;
 import use_case.get_all_decks.GetAllDecksOutputBoundary;
@@ -131,6 +136,13 @@ public class AppBuilder {
         studyViewModel = new StudyViewModel();
         studyView = new StudyView(studyViewModel);
         cardPanel.add(studyView, StudyViewModel.VIEW_NAME);
+        return this;
+    }
+
+    public AppBuilder addDefineHighlightedView() {
+        defineHighlightedViewModel = new DefineHighlightedViewModel();
+        defineHighlightedView = new DefineHighlightedView(defineHighlightedViewModel);
+        cardPanel.add(defineHighlightedView, DefineHighlightedViewModel.VIEW_NAME);
         return this;
     }
 
@@ -250,6 +262,19 @@ public class AppBuilder {
 
         ImportDeckController controller = new ImportDeckController(importDeckInteractor);
         importView.setImportDeckController(controller);
+        return this;
+    }
+
+    public AppBuilder addDefineHighlightedUseCase() {
+        final DefineHighlightedOutputBoundary defineHighlightedPresenter = new DefineHighlightedPresenter(
+                defineHighlightedViewModel);
+
+        final DefineHighlightedInputBoundary defineHighlightedInteractor = new DefineHighlightedInteractor(
+                defineHighlightedPresenter);
+
+        DefineHighlightedController controller = new DefineHighlightedController(defineHighlightedInteractor);
+        // deckView.setDefineHighlightedController(controller);
+        defineHighlightedView.setDefineHighlightedController(controller);
         return this;
     }
 
