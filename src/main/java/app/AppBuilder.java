@@ -5,6 +5,7 @@ import data_access.FileDataAccessObject;
 import entity.DeckFactory;
 import entity.FlashcardFactory;
 import interface_adapter.ViewManagerModel;
+import interface_adapter.define_highlighted.DefineHighlightedViewModel;
 import interface_adapter.create_deck.CreateDeckController;
 import interface_adapter.create_deck.CreateDeckPresenter;
 import interface_adapter.create_deck.CreateDeckViewModel;
@@ -90,6 +91,9 @@ public class AppBuilder {
 
     private StudyView studyView;
     private StudyViewModel studyViewModel;
+
+    private DefineHighlightedView defineHighlightedView;
+    private DefineHighlightedViewModel defineHighlightedViewModel;
 
     private CreateFlashcardView createFlashcardView;
     private CreateFlashcardViewModel createFlashcardViewModel;
@@ -338,6 +342,6 @@ public class AppBuilder {
     public void setGUI() {
         try {
             UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-        } catch (Exception ignored) { /* if not supported then ignore */ }
+        } catch (Exception ignored) { /* if not supported then ignore */}
     }
 }
