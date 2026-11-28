@@ -80,6 +80,9 @@ public class AppBuilder {
     final DeckFactory deckFactory = new DeckFactory();
     final ViewManagerModel viewManagerModel = new ViewManagerModel();
 
+    // for defineHighlighted dialog
+    private final JPanel rightClickPanel = new JPanel();
+
     // initializing this adds it as a listener to viewManagerModel so this line is needed
     private final ViewManager viewManager = new ViewManager(cardPanel, cardLayout, viewManagerModel);
 
@@ -142,7 +145,7 @@ public class AppBuilder {
     public AppBuilder addDefineHighlightedView() {
         defineHighlightedViewModel = new DefineHighlightedViewModel();
         defineHighlightedView = new DefineHighlightedView(defineHighlightedViewModel);
-        cardPanel.add(defineHighlightedView, DefineHighlightedViewModel.VIEW_NAME);
+        rightClickPanel.add(defineHighlightedView, DefineHighlightedViewModel.VIEW_NAME);
         return this;
     }
 
@@ -347,11 +350,14 @@ public class AppBuilder {
 
     public JFrame build() {
         final JFrame application = new JFrame("StudyWizard");
+        final JDialog rightClickDialog = new JDialog(application);
+
         application.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
 
         application.setLayout(new BoxLayout(application.getContentPane(), BoxLayout.X_AXIS));
         application.add(addIconPanel());
         application.add(cardPanel);
+        rightClickDialog.add(rightClickPanel);
         addAppIcon(application);
 
         viewManagerModel.setState(GetAllDecksViewModel.VIEW_NAME);

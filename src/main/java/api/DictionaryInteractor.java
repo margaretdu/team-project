@@ -1,6 +1,8 @@
 package api;
 
+import okhttp3.ResponseBody;
 import org.json.JSONObject;
+import org.json.JSONArray;
 
 import java.io.IOException;
 import okhttp3.OkHttpClient;
@@ -12,19 +14,28 @@ import okhttp3.Response;
  */
 public class DictionaryInteractor {
     // constants
-
-    private static final String API_URL = "https://api.dictionaryapi.dev/api/v2/entries/en";
+    private static final String API_URL = "https://api.dictionaryapi.dev/api/v2/entries/en/";
     private static final String MEANINGS = "meanings";
     private static final String DEFINITIONS = "definitions";
     private static final String DEFINITION = "definition";
     private static final String EXAMPLE = "example";
 
+    // status codes
+    private static final String SUCCESS = "200";
+    private static final String NOT_FOUND = "404";
+
+    private final String word;
+
+    // constructor
+    public DictionaryInteractor(String word) {
+        this.word = word;
+    }
+
     // helper function
     /**
      * Requests the dictionary API for a word. Returns the JSONObject formatted request.
-     * @param word
      */
-    public static JSONObject GetResponse(String word) {
+    public JSONObject GetResponse() {
         final OkHttpClient client = new OkHttpClient().newBuilder().build();
 
         // Making the URL according to the original README
@@ -35,10 +46,10 @@ public class DictionaryInteractor {
                 .url(url)
                 .build();
 
-        try {
-            // Getting the response
-            Response response = client.newCall(request).execute();
-            return new JSONObject(response.body().string());
+        try (Response response = client.newCall(request).execute();){
+            // Getting the response (JSONArray)
+
+            return new JSONArray(response.body().string()).getJSONObject(0);
 
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -48,14 +59,16 @@ public class DictionaryInteractor {
 
     /**
      * Gets the definition for a word.
-     * @param word
      */
-    public static String GetDefinition(String word) {
+    public String GetDefinition() {
+        // TODO: UNSTATIC THE CLASS TO SEE IF IT WILL HELP WITH JSONOBJECT PROBLEM
 
-        final JSONObject responseBody = GetResponse(word);
+        final JSONObject responseBody = GetResponse();
 
-        return responseBody.getJSONObject(MEANINGS)
-                .getJSONObject(DEFINITIONS)
+        return responseBody.getJSONArray(MEANINGS)
+                .getJSONObject(0)
+                .getJSONArray(DEFINITIONS)
+                .getJSONObject(0)
                 .getString(DEFINITION);
 
     }

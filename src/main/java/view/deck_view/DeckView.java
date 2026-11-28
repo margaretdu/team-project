@@ -13,6 +13,7 @@ import interface_adapter.save_deck.SaveDeckViewModel;
 import interface_adapter.save_deck.SaveDeckViewModelListener;
 import interface_adapter.delete_flashcard.DeleteFlashcardController;
 import view.AppTheme;
+import view.DefineHighlightedView;
 import view.FormattedButton;
 
 import javax.swing.*;
@@ -314,9 +315,7 @@ public class DeckView extends JPanel implements GetDeckViewModelListener, SaveDe
 
         defineWordItem.addActionListener(event -> {
             // TODO: call controller here to execute API use case
-
-            JDialog defineHighlightedDialog = new JDialog();
-            defineHighlightedDialog.setContentPane();
+            this.defineHighlightedController.execute(word);
 
             System.out.println("Dictionary API for " + word);
         });

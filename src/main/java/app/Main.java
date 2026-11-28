@@ -23,6 +23,7 @@ public class Main {
                 .addImportDeckUseCase()
                 .addDeleteFlashcardUseCase()
                 .addDeleteDeckUseCase()
+                .addDefineHighlightedUseCase()
                 .build();
 
         application.pack();

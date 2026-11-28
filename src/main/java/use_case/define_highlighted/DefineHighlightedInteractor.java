@@ -14,7 +14,8 @@ public class DefineHighlightedInteractor implements DefineHighlightedInputBounda
     @Override
     public void execute(DefineHighlightedInputData inputData) {
         final String word = inputData.getWord();
-        final String definition = DictionaryInteractor.GetDefinition(word);
+        DictionaryInteractor interactor = new DictionaryInteractor(word);
+        final String definition = interactor.GetDefinition();
 
         DefineHighlightedOutputData outputData = new DefineHighlightedOutputData(word, definition);
 
