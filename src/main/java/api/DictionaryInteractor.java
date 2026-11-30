@@ -61,7 +61,6 @@ public class DictionaryInteractor {
      * Gets the definition for a word.
      */
     public String GetDefinition() {
-        // TODO: UNSTATIC THE CLASS TO SEE IF IT WILL HELP WITH JSONOBJECT PROBLEM
 
         final JSONObject responseBody = GetResponse();
 
