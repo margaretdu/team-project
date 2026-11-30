@@ -1,7 +1,5 @@
 package use_case.define_highlighted;
 
-import java.io.IOException;
-
 /**
  * Input boundary for the DefineHighlighted term use case.
  */

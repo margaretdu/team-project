@@ -13,7 +13,14 @@ public class DefineHighlightedOutputData {
         this.definition = definition;
     }
 
+    /**
+     * Returns the word stored in the OutputData object
+     * @return
+     */
     public String getWord() { return word; }
 
+    /**
+     * Returns the definition stored in the OutputData object
+     */
     public String getDefinition() { return definition; }
 }
