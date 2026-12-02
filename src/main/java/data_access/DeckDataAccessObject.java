@@ -1,6 +1,7 @@
 package data_access;
 
 import entity.Deck;
+import entity.DeckFactory;
 import entity.Flashcard;
 import org.json.JSONException;
 import use_case.create_deck.CreateDeckDataAccessInterface;
@@ -25,10 +26,12 @@ public class DeckDataAccessObject implements CreateDeckDataAccessInterface,
                                             DeleteDeckDataAccessInterface {
 
     private List<Deck> decks;
+    private DeckFactory deckFactory;
     private static final String FILE_EXTENSION = ".json";
 
-    public DeckDataAccessObject() {
+    public DeckDataAccessObject(DeckFactory deckFactory) {
         this.decks = new ArrayList<>();
+        this.deckFactory = deckFactory;
 
         File folder = new File(FileDataAccessObject.DIRECTORY.toString());
         if (!folder.exists() || !folder.isDirectory()) { return; }
@@ -106,6 +109,10 @@ public class DeckDataAccessObject implements CreateDeckDataAccessInterface,
     @Override
     public boolean deckExists(String name) {
         return existsByName(name);
+    }
+
+    public DeckFactory getDeckFactory() {
+        return this.deckFactory;
     }
 
     @Override

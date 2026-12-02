@@ -51,7 +51,7 @@ public class FileDataAccessObject implements SaveDeckDataAccessInterface,
     private static Deck parseJSON(JSONObject deckObject) {
         String name = deckObject.getString("name");
 
-        Deck deck = new Deck(name);
+        Deck deck = deckDataAccessObject.getDeckFactory().create(name);
 
         JSONArray flashcardArray = deckObject.getJSONArray("flashcards");
         for (int i = 0; i < flashcardArray.length(); i++) {

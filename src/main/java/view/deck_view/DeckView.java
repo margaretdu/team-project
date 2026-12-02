@@ -6,6 +6,7 @@ import interface_adapter.get_deck.GetDeckController;
 import interface_adapter.get_deck.deck_view.GetDeckState;
 import interface_adapter.get_deck.deck_view.GetDeckViewModel;
 import interface_adapter.get_deck.deck_view.GetDeckViewModelListener;
+import interface_adapter.save_deck.SaveDeckController;
 import interface_adapter.delete_flashcard.DeleteFlashcardController;
 import view.AppTheme;
 import view.FormattedButton;
@@ -37,6 +38,7 @@ public class DeckView extends JPanel implements GetDeckViewModelListener {
     private GetDeckController getDeckController = null;
     private GetAllDecksController getAllDecksController = null;
     private CreateFlashcardController createFlashcardController = null;
+    private SaveDeckController saveDeckController = null;
     private DeleteFlashcardController deleteFlashcardController = null;
 
     public DeckView(GetDeckViewModel getDeckViewModel) {
@@ -66,6 +68,9 @@ public class DeckView extends JPanel implements GetDeckViewModelListener {
         JButton add = new FormattedButton("Add");
         add.addActionListener(evt -> createFlashcardController.switchToCreateFlashcardView(deckName.getText()));
 
+        JButton save = new FormattedButton("Save");
+        save.addActionListener(evt -> saveDeckController.execute(deckName.getText()));
+
         delete.setEnabled(false);
 
         JPanel buttons = new JPanel();
@@ -76,6 +81,8 @@ public class DeckView extends JPanel implements GetDeckViewModelListener {
         buttons.add(study);
         buttons.add(Box.createVerticalStrut(10));
         buttons.add(add);
+        buttons.add(Box.createVerticalStrut(10));
+        buttons.add(save);
         buttons.add(Box.createVerticalStrut(10));
         buttons.add(delete);
 
@@ -244,6 +251,10 @@ public class DeckView extends JPanel implements GetDeckViewModelListener {
 
     public void setCreateFlashcardController(CreateFlashcardController createFlashcardController) {
         this.createFlashcardController = createFlashcardController;
+    }
+
+    public void setSaveDeckController(SaveDeckController saveDeckController) {
+        this.saveDeckController = saveDeckController;
     }
 
     public void setDeleteFlashcardController(DeleteFlashcardController deleteFlashcardController) {
