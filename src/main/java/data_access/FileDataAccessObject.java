@@ -109,7 +109,7 @@ public class FileDataAccessObject implements SaveDeckDataAccessInterface,
 
     @Override
     public List<Deck> getSavedDecks() {
-        ArrayList<Deck> savedDecks = new ArrayList<Deck>();
+        ArrayList<Deck> savedDecks = new ArrayList<>();
         try (DirectoryStream<Path> stream = Files.newDirectoryStream(directory)) {
             for (Path deckPath : stream) {
                 Deck deck = get(deckPath);

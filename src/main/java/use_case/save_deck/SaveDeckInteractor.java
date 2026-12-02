@@ -2,8 +2,6 @@ package use_case.save_deck;
 
 import entity.Deck;
 
-import java.io.IOException;
-
 /**
  * The Save Deck Interactor.
  */
