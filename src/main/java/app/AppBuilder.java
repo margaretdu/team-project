@@ -2,6 +2,8 @@ package app;
 
 import data_access.MockDeckDataAccessObject;
 import data_access.MockFlashcardDataAccessObject;
+import data_access.DeckDataAccessObject;
+import data_access.FileDataAccessObject;
 import entity.DeckFactory;
 import entity.FlashcardFactory;
 import interface_adapter.ViewManagerModel;
@@ -18,6 +20,7 @@ import interface_adapter.get_deck.GetDeckController;
 import interface_adapter.get_deck.GetDeckPresenter;
 import interface_adapter.get_deck.deck_view.GetDeckViewModel;
 import interface_adapter.get_deck.study_view.StudyViewModel;
+import interface_adapter.save_deck.SaveDeckController;
 import use_case.create_deck.CreateDeckInputBoundary;
 import use_case.create_deck.CreateDeckInteractor;
 import use_case.create_deck.CreateDeckOutputBoundary;
@@ -30,6 +33,8 @@ import use_case.get_all_decks.GetAllDecksOutputBoundary;
 import use_case.get_deck.GetDeckInputBoundary;
 import use_case.get_deck.GetDeckInteractor;
 import use_case.get_deck.GetDeckOutputBoundary;
+import use_case.save_deck.SaveDeckInputBoundary;
+import use_case.save_deck.SaveDeckInteractor;
 import view.*;
 import view.deck_view.DeckView;
 import view.deck_view.StudyView;
@@ -50,8 +55,8 @@ public class AppBuilder {
     // of the classes from the data_access package
 
     // DAO version using local file storage
-    final MockDeckDataAccessObject deckDataAccessObject = new MockDeckDataAccessObject(deckFactory);
-    final MockFlashcardDataAccessObject flashcardDataAccessObject = new MockFlashcardDataAccessObject(deckDataAccessObject);
+    final DeckDataAccessObject deckDataAccessObject = new DeckDataAccessObject(deckFactory);
+    final FileDataAccessObject fileDataAccessObject = new FileDataAccessObject(deckDataAccessObject);
 
     private HomescreenView homescreenView;
     private GetAllDecksViewModel getAllDecksViewModel;
@@ -141,7 +146,7 @@ public class AppBuilder {
                 createFlashcardViewModel);
         FlashcardFactory flashcardFactory = new FlashcardFactory();
         final CreateFlashcardInputBoundary createFlashcardInteractor = new CreateFlashcardInteractor(
-                flashcardDataAccessObject, createFlashcardOutputBoundary, flashcardFactory);
+                deckDataAccessObject, createFlashcardOutputBoundary, flashcardFactory);
 
         CreateFlashcardController controller = new CreateFlashcardController(createFlashcardInteractor);
         createFlashcardView.setCreateFlashcardController(controller);
@@ -153,11 +158,19 @@ public class AppBuilder {
         final CreateDeckOutputBoundary createDeckOutputBoundary = new CreateDeckPresenter(viewManagerModel,
                 createDeckViewModel);
         final CreateDeckInputBoundary createDeckInteractor = new CreateDeckInteractor(
-                flashcardDataAccessObject, createDeckOutputBoundary, new DeckFactory());
+                deckDataAccessObject, createDeckOutputBoundary, new DeckFactory());
 
         CreateDeckController controller = new CreateDeckController(createDeckInteractor);
         createDeckView.setCreateDeckController(controller);
         homescreenView.setCreateDeckController(controller);
+        return this;
+    }
+
+    public AppBuilder addSaveDeckUseCase() {
+        final SaveDeckInputBoundary saveDeckInteractor = new SaveDeckInteractor(fileDataAccessObject);
+
+        SaveDeckController controller = new SaveDeckController(saveDeckInteractor);
+        deckView.setSaveDeckController(controller);
         return this;
     }
 

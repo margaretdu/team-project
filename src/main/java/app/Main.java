@@ -16,6 +16,7 @@ public class Main {
                 .addGetDeckUseCase()
                 .addCreateDeckUseCase()
                 .addCreateFlashcardUseCase()
+                .addSaveDeckUseCase()
                 .build();
 
         application.pack();

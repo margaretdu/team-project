@@ -1,6 +1,7 @@
 package data_access;
 
 import entity.Deck;
+import entity.DeckFactory;
 import entity.Flashcard;
 import use_case.create_deck.CreateDeckDataAccessInterface;
 import use_case.create_flashcard.CreateFlashcardFlashcardDataAccessInterface;
@@ -19,9 +20,11 @@ public class DeckDataAccessObject implements CreateDeckDataAccessInterface,
                                              GetDeckDataAccessInterface {
 
     private List<Deck> decks;
+    private DeckFactory deckFactory;
 
-    public DeckDataAccessObject() {
+    public DeckDataAccessObject(DeckFactory deckFactory) {
         this.decks = new ArrayList<>();
+        this.deckFactory = deckFactory;
     }
 
     @Override
@@ -70,11 +73,15 @@ public class DeckDataAccessObject implements CreateDeckDataAccessInterface,
 
     @Override
     public boolean noAvailableDecks() {
-        return !this.decks.isEmpty();
+        return this.decks.isEmpty();
     }
 
     @Override
     public boolean deckExists(String name) {
         return existsByName(name);
+    }
+
+    public DeckFactory getDeckFactory() {
+        return this.deckFactory;
     }
 }

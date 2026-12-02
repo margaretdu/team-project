@@ -6,6 +6,7 @@ import interface_adapter.get_deck.GetDeckController;
 import interface_adapter.get_deck.deck_view.GetDeckState;
 import interface_adapter.get_deck.deck_view.GetDeckViewModel;
 import interface_adapter.get_deck.deck_view.GetDeckViewModelListener;
+import interface_adapter.save_deck.SaveDeckController;
 import view.AppTheme;
 import view.FormattedButton;
 
@@ -35,6 +36,7 @@ public class DeckView extends JPanel implements GetDeckViewModelListener {
     private GetDeckController getDeckController = null;
     private GetAllDecksController getAllDecksController = null;
     private CreateFlashcardController createFlashcardController = null;
+    private SaveDeckController saveDeckController = null;
 
     public DeckView(GetDeckViewModel getDeckViewModel) {
         this.getDeckViewModel = getDeckViewModel;
@@ -63,6 +65,9 @@ public class DeckView extends JPanel implements GetDeckViewModelListener {
         JButton add = new FormattedButton("Add");
         add.addActionListener(evt -> createFlashcardController.switchToCreateFlashcardView(deckName.getText()));
 
+        JButton save = new FormattedButton("Save");
+        save.addActionListener(evt -> saveDeckController.execute(deckName.getText()));
+
         JPanel buttons = new JPanel();
         buttons.setLayout(new BoxLayout(buttons, BoxLayout.Y_AXIS));
         buttons.setOpaque(false);
@@ -71,6 +76,8 @@ public class DeckView extends JPanel implements GetDeckViewModelListener {
         buttons.add(study);
         buttons.add(Box.createVerticalStrut(10));
         buttons.add(add);
+        buttons.add(Box.createVerticalStrut(10));
+        buttons.add(save);
 
         // toolBar
         JPanel toolBar = new JPanel(new BorderLayout());
@@ -207,6 +214,10 @@ public class DeckView extends JPanel implements GetDeckViewModelListener {
 
     public void setCreateFlashcardController(CreateFlashcardController createFlashcardController) {
         this.createFlashcardController = createFlashcardController;
+    }
+
+    public void setSaveDeckController(SaveDeckController saveDeckController) {
+        this.saveDeckController = saveDeckController;
     }
 
     private void showDefinePopup(Component invoker, int x, int y, String word) {
