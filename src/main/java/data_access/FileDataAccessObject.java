@@ -20,9 +20,11 @@ public class FileDataAccessObject implements SaveDeckDataAccessInterface,
                                              ImportDeckDataAccessInterface {
 
     private final DeckDataAccessObject deckDataAccessObject;
+    private final Path directory;
 
     public FileDataAccessObject(DeckDataAccessObject deckDataAccessObject) {
         this.deckDataAccessObject = deckDataAccessObject;
+        this.directory = Path.of("saved_decks");
     }
 
     private JSONObject convertJSON(Deck deck) {
@@ -68,7 +70,7 @@ public class FileDataAccessObject implements SaveDeckDataAccessInterface,
     public void save(Deck deck, String filename) {
         JSONObject deckObject = convertJSON(deck);
         try {
-            Files.writeString(Path.of(filename), deckObject.toString());
+            Files.writeString(directory.resolve(filename), deckObject.toString());
         }
         catch (IOException ex) {
             throw new RuntimeException(ex);
@@ -83,7 +85,7 @@ public class FileDataAccessObject implements SaveDeckDataAccessInterface,
     @Override
     public Deck get(String filename) {
         try {
-            JSONObject deckObject = new JSONObject(Files.readString(Path.of(filename)));
+            JSONObject deckObject = new JSONObject(Files.readString(directory.resolve(filename)));
             return parseJSON(deckObject);
         }
         catch (IOException ex) {
