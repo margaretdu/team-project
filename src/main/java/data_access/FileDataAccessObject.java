@@ -2,14 +2,16 @@ package data_access;
 
 import entity.Deck;
 import entity.Flashcard;
-import org.json.JSONException;
+import use_case.get_all_saved_decks.GetAllSavedDecksDataAccessInterface;
 import use_case.import_deck.ImportDeckDataAccessInterface;
 import use_case.save_deck.SaveDeckDataAccessInterface;
 
+import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.io.IOException;
 import java.util.List;
+import java.util.ArrayList;
 
 import org.json.JSONObject;
 import org.json.JSONArray;
@@ -18,16 +20,18 @@ import org.json.JSONArray;
  * DAO for deck data implemented using Files to persist the data.
  */
 public class FileDataAccessObject implements SaveDeckDataAccessInterface,
-                                             ImportDeckDataAccessInterface {
+                                             ImportDeckDataAccessInterface,
+                                             GetAllSavedDecksDataAccessInterface {
 
     private final DeckDataAccessObject deckDataAccessObject;
-    static final Path DIRECTORY = Path.of("saved_decks");
+    private final Path directory;
 
     public FileDataAccessObject(DeckDataAccessObject deckDataAccessObject) {
         this.deckDataAccessObject = deckDataAccessObject;
+        this.directory = Path.of("saved_decks");
     }
 
-    private static JSONObject convertJSON(Deck deck) {
+    private JSONObject convertJSON(Deck deck) {
         List<Flashcard> flashcards = deck.getFlashcards();
 
         JSONArray flashcardArray = new JSONArray();
@@ -48,7 +52,7 @@ public class FileDataAccessObject implements SaveDeckDataAccessInterface,
         return deckObject;
     }
 
-    private static Deck parseJSON(JSONObject deckObject) {
+    private Deck parseJSON(JSONObject deckObject) {
         String name = deckObject.getString("name");
 
         Deck deck = deckDataAccessObject.getDeckFactory().create(name);
@@ -66,17 +70,15 @@ public class FileDataAccessObject implements SaveDeckDataAccessInterface,
         return deck;
     }
 
-    /**
-     * Saves the deck.
-     * @param deck the deck to save
-     * @param filename the name of the file the deck will be saved in
-     */
-    public static void save(Deck deck, String filename) {
+    @Override
+    public boolean save(Deck deck, String filename) {
         JSONObject deckObject = convertJSON(deck);
         try {
-            Files.writeString(DIRECTORY.resolve(filename), deckObject.toString(2));
-        } catch (IOException ex) {
-            throw new RuntimeException(ex);
+            Files.writeString(directory.resolve(filename), deckObject.toString());
+            return true;
+        }
+        catch (IOException ex) {
+            return false;
         }
     }
 
@@ -85,14 +87,9 @@ public class FileDataAccessObject implements SaveDeckDataAccessInterface,
         return deckDataAccessObject.getDeck(name);
     }
 
-    /**
-     * Returns the deck saved in the file with the given filename
-     * @param filename the filename of the file that the deck is saved in
-     * @return the deck saved in the file with the given filename, or null if such a file does not exist.
-     */
-    public static Deck get(String filename) {
+    private Deck get(Path path) {
         try {
-            JSONObject deckObject = new JSONObject(Files.readString(DIRECTORY.resolve(filename)));
+            JSONObject deckObject = new JSONObject(Files.readString(path));
             return parseJSON(deckObject);
         } catch (IOException ex) {
             return null;
@@ -100,8 +97,29 @@ public class FileDataAccessObject implements SaveDeckDataAccessInterface,
     }
 
     @Override
+    public Deck get(String filename) {
+        return get(directory.resolve(filename));
+    }
+
+    @Override
     public void addDeck(Deck deck) {
         deckDataAccessObject.save(deck);
+    }
+
+    @Override
+    public List<Deck> getSavedDecks() {
+        ArrayList<Deck> savedDecks = new ArrayList<Deck>();
+        try (DirectoryStream<Path> stream = Files.newDirectoryStream(directory)) {
+            for (Path deckPath : stream) {
+                Deck deck = get(deckPath);
+                if (deck != null) { savedDecks.add(deck);}
+            }
+            if (savedDecks.isEmpty()) { return null;}
+            return savedDecks;
+        }
+        catch (IOException ex) {
+            return null;
+        }
     }
 
     public static void deleteDeck(String name) {

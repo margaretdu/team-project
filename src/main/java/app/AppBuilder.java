@@ -21,6 +21,8 @@ import interface_adapter.get_deck.GetDeckPresenter;
 import interface_adapter.get_deck.deck_view.GetDeckViewModel;
 import interface_adapter.get_deck.study_view.StudyViewModel;
 import interface_adapter.save_deck.SaveDeckController;
+import interface_adapter.save_deck.SaveDeckPresenter;
+import interface_adapter.save_deck.SaveDeckViewModel;
 import use_case.create_deck.CreateDeckInputBoundary;
 import use_case.create_deck.CreateDeckInteractor;
 import use_case.create_deck.CreateDeckOutputBoundary;
@@ -35,6 +37,7 @@ import use_case.get_deck.GetDeckInteractor;
 import use_case.get_deck.GetDeckOutputBoundary;
 import use_case.save_deck.SaveDeckInputBoundary;
 import use_case.save_deck.SaveDeckInteractor;
+import use_case.save_deck.SaveDeckOutputBoundary;
 import view.*;
 import view.deck_view.DeckView;
 import view.deck_view.StudyView;
@@ -73,6 +76,7 @@ public class AppBuilder {
 
     private DeckView deckView;
     private GetDeckViewModel getDeckViewModel;
+    private SaveDeckViewModel saveDeckViewModel;
 
     private StudyView studyView;
     private StudyViewModel studyViewModel;
@@ -100,7 +104,8 @@ public class AppBuilder {
 
     public AppBuilder addDeckView() {
         getDeckViewModel = new GetDeckViewModel();
-        deckView = new DeckView(getDeckViewModel);
+        saveDeckViewModel = new SaveDeckViewModel();
+        deckView = new DeckView(getDeckViewModel, saveDeckViewModel);
         cardPanel.add(deckView, GetDeckViewModel.VIEW_NAME);
         return this;
     }
@@ -181,7 +186,9 @@ public class AppBuilder {
     }
 
     public AppBuilder addSaveDeckUseCase() {
-        final SaveDeckInputBoundary saveDeckInteractor = new SaveDeckInteractor(fileDataAccessObject);
+        final SaveDeckOutputBoundary saveDeckOutputBoundary = new SaveDeckPresenter(saveDeckViewModel);
+        final SaveDeckInputBoundary saveDeckInteractor = new SaveDeckInteractor(fileDataAccessObject,
+                saveDeckOutputBoundary);
 
         SaveDeckController controller = new SaveDeckController(saveDeckInteractor);
         deckView.setSaveDeckController(controller);
