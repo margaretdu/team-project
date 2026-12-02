@@ -17,6 +17,7 @@ public interface SaveDeckDataAccessInterface {
      * Saves the deck.
      * @param deck the deck to save
      * @param filename the name of the file the deck will be saved in
+     * @return true if the deck was successfully saved, otherwise return false
      */
-    void save(Deck deck, String filename);
+    boolean save(Deck deck, String filename);
 }

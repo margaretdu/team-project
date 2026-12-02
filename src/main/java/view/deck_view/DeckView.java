@@ -7,6 +7,9 @@ import interface_adapter.get_deck.deck_view.GetDeckState;
 import interface_adapter.get_deck.deck_view.GetDeckViewModel;
 import interface_adapter.get_deck.deck_view.GetDeckViewModelListener;
 import interface_adapter.save_deck.SaveDeckController;
+import interface_adapter.save_deck.SaveDeckState;
+import interface_adapter.save_deck.SaveDeckViewModel;
+import interface_adapter.save_deck.SaveDeckViewModelListener;
 import view.AppTheme;
 import view.FormattedButton;
 
@@ -20,9 +23,10 @@ import java.util.List;
 /**
  * The View for when the user is viewing a Deck.
  */
-public class DeckView extends JPanel implements GetDeckViewModelListener {
+public class DeckView extends JPanel implements GetDeckViewModelListener, SaveDeckViewModelListener {
 
     private final GetDeckViewModel getDeckViewModel;
+    private final SaveDeckViewModel saveDeckViewModel;
     private final DefaultListModel<SwingDeck> deckModel = new DefaultListModel<>();
 
     private final JLabel deckName = new JLabel();
@@ -38,9 +42,12 @@ public class DeckView extends JPanel implements GetDeckViewModelListener {
     private CreateFlashcardController createFlashcardController = null;
     private SaveDeckController saveDeckController = null;
 
-    public DeckView(GetDeckViewModel getDeckViewModel) {
+    public DeckView(GetDeckViewModel getDeckViewModel, SaveDeckViewModel saveDeckViewModel) {
         this.getDeckViewModel = getDeckViewModel;
         this.getDeckViewModel.addListener(this);
+
+        this.saveDeckViewModel = saveDeckViewModel;
+        this.saveDeckViewModel.addListener(this);
 
         createDeckView();
     }
@@ -193,6 +200,18 @@ public class DeckView extends JPanel implements GetDeckViewModelListener {
             updateDeckModel(state.getFlashcards());
             study.setEnabled(true);
             flashcardLayout.show(flashcardPanel, "DECK");
+        }
+    }
+
+    @Override
+    public void saveUpdate() {
+        SaveDeckState state = saveDeckViewModel.getState();
+
+        if (state.getSuccess()) {
+            JOptionPane.showMessageDialog(this, state.getSuccessString());
+        }
+        else {
+            JOptionPane.showMessageDialog(this, state.getDeckError());
         }
     }
 

@@ -2,13 +2,16 @@ package data_access;
 
 import entity.Deck;
 import entity.Flashcard;
+import use_case.get_all_saved_decks.GetAllSavedDecksDataAccessInterface;
 import use_case.import_deck.ImportDeckDataAccessInterface;
 import use_case.save_deck.SaveDeckDataAccessInterface;
 
+import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.io.IOException;
 import java.util.List;
+import java.util.ArrayList;
 
 import org.json.JSONObject;
 import org.json.JSONArray;
@@ -17,7 +20,8 @@ import org.json.JSONArray;
  * DAO for deck data implemented using Files to persist the data.
  */
 public class FileDataAccessObject implements SaveDeckDataAccessInterface,
-                                             ImportDeckDataAccessInterface {
+                                             ImportDeckDataAccessInterface,
+                                             GetAllSavedDecksDataAccessInterface {
 
     private final DeckDataAccessObject deckDataAccessObject;
     private final Path directory;
@@ -67,13 +71,14 @@ public class FileDataAccessObject implements SaveDeckDataAccessInterface,
     }
 
     @Override
-    public void save(Deck deck, String filename) {
+    public boolean save(Deck deck, String filename) {
         JSONObject deckObject = convertJSON(deck);
         try {
             Files.writeString(directory.resolve(filename), deckObject.toString());
+            return true;
         }
         catch (IOException ex) {
-            throw new RuntimeException(ex);
+            return false;
         }
     }
 
@@ -82,10 +87,9 @@ public class FileDataAccessObject implements SaveDeckDataAccessInterface,
         return deckDataAccessObject.getDeck(name);
     }
 
-    @Override
-    public Deck get(String filename) {
+    private Deck get(Path path) {
         try {
-            JSONObject deckObject = new JSONObject(Files.readString(directory.resolve(filename)));
+            JSONObject deckObject = new JSONObject(Files.readString(path));
             return parseJSON(deckObject);
         }
         catch (IOException ex) {
@@ -94,7 +98,28 @@ public class FileDataAccessObject implements SaveDeckDataAccessInterface,
     }
 
     @Override
+    public Deck get(String filename) {
+        return get(directory.resolve(filename));
+    }
+
+    @Override
     public void addDeck(Deck deck) {
         deckDataAccessObject.save(deck);
+    }
+
+    @Override
+    public List<Deck> getSavedDecks() {
+        ArrayList<Deck> savedDecks = new ArrayList<Deck>();
+        try (DirectoryStream<Path> stream = Files.newDirectoryStream(directory)) {
+            for (Path deckPath : stream) {
+                Deck deck = get(deckPath);
+                if (deck != null) { savedDecks.add(deck);}
+            }
+            if (savedDecks.isEmpty()) { return null;}
+            return savedDecks;
+        }
+        catch (IOException ex) {
+            return null;
+        }
     }
 }
