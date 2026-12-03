@@ -18,7 +18,7 @@ public class CreateFlashcardInteractorTest {
         private boolean questionExists;
 
         @Override
-        public boolean existsByQuestion(String question) {
+        public boolean existsByQuestion(String name, String question) {
             if (questionExists) {
                 return true;
             }

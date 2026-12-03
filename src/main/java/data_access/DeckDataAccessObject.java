@@ -24,6 +24,7 @@ public class DeckDataAccessObject implements CreateDeckDataAccessInterface,
                                             DeleteDeckDataAccessInterface {
 
     private List<Deck> decks;
+    private final String fileExtension = ".json";
 
     public DeckDataAccessObject() {
         this.decks = new ArrayList<>();
@@ -53,7 +54,7 @@ public class DeckDataAccessObject implements CreateDeckDataAccessInterface,
     @Override
     public void save(Deck deck) {
         this.decks.add(deck);
-        FileDataAccessObject.save(deck, deck.getName() + ".json");
+        FileDataAccessObject.save(deck, deck.getName() + fileExtension);
     }
 
     @Override
@@ -80,7 +81,7 @@ public class DeckDataAccessObject implements CreateDeckDataAccessInterface,
         if (!existsByName(name)) { return; }
         Deck deck = getDeck(name);
         deck.addFlashcard(flashcard);
-        FileDataAccessObject.save(deck, deck.getName() + ".json");
+        FileDataAccessObject.save(deck, deck.getName() + fileExtension);
     }
 
     @Override
@@ -105,7 +106,7 @@ public class DeckDataAccessObject implements CreateDeckDataAccessInterface,
         if (deck != null) {
             deck.removeFlashcard(question);
         }
-        FileDataAccessObject.save(deck, deck.getName() + ".json");
+        FileDataAccessObject.save(deck, deck.getName() + fileExtension);
     }
 
     @Override

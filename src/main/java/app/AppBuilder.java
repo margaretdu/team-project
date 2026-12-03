@@ -52,11 +52,10 @@ import java.net.URL;
 public class AppBuilder {
     private final JPanel cardPanel = new JPanel();
     private final CardLayout cardLayout = new CardLayout();
-    private final DeckFactory deckFactory = new DeckFactory();
     private final ViewManagerModel viewManagerModel = new ViewManagerModel();
 
     // initializing this adds it as a listener to viewManagerModel so this line is needed
-    private ViewManager viewManager = new ViewManager(cardPanel, cardLayout, viewManagerModel);
+    private final ViewManager viewManager = new ViewManager(cardPanel, cardLayout, viewManagerModel);
 
     // DAO version using local file storage
     private final DeckDataAccessObject deckDataAccessObject = new DeckDataAccessObject();
