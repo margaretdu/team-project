@@ -2,6 +2,7 @@ package data_access;
 
 import entity.Deck;
 import entity.Flashcard;
+import org.json.JSONException;
 import use_case.import_deck.ImportDeckDataAccessInterface;
 import use_case.save_deck.SaveDeckDataAccessInterface;
 
@@ -93,7 +94,7 @@ public class FileDataAccessObject implements SaveDeckDataAccessInterface,
         try {
             JSONObject deckObject = new JSONObject(Files.readString(DIRECTORY.resolve(filename)));
             return parseJSON(deckObject);
-        } catch (IOException ex) {
+        } catch (IOException | JSONException ex) {
             return null;
         }
     }
