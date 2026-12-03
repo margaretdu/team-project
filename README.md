@@ -360,7 +360,7 @@ classDiagram
     }
 
     namespace FrameworksAndDrivers2 {
-        class DeckAccessObject["Deck Access Object"]
+        class DeckDataAccessObject["Deck Data Access Object"]
         class FileDataAccessObject["File Data Access Object"]
         class LocalStorage
     }
@@ -371,17 +371,17 @@ classDiagram
     View --> ViewModel
     View --> Controller
     
-    DataAccessInterface <|-- DeckAccessObject
-    LocalStorage <-- DeckAccessObject
-    DeckAccessObject --> Deck
-    DeckAccessObject --> Flashcard
+    DataAccessInterface <|-- DeckDataAccessObject
+    LocalStorage <-- DeckDataAccessObject
+    DeckDataAccessObject --> Deck
+    DeckDataAccessObject --> Flashcard
     
     DataAccessInterface <|-- FileDataAccessObject
     LocalStorage <-- FileDataAccessObject
     FileDataAccessObject --> Deck
     FileDataAccessObject --> Flashcard
     
-    FileDataAccessObject --> DeckAccessObject
+    FileDataAccessObject --> DeckDataAccessObject
 
     ViewModel <-- Presenter
     Presenter --> OutputBoundary
