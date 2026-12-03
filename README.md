@@ -8,7 +8,6 @@
 | ------------- | ------------- |
 |![study view](images/studyView.png) | ![study view flipped flashcard](images/studyViewFlipped.png)|
 
-
 ## Table of Contents
 
 - [Team Information](#team-information)
@@ -20,7 +19,6 @@
 - [API Usage](#api-usage)
 - [Design Diagrams](#design-diagrams)
 - [How to Run](#how-to-run-complete-later-after-implementation)
-- [Notes](#notes)
 
 ---
 
