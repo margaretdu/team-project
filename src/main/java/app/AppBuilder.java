@@ -1,7 +1,5 @@
 package app;
 
-import data_access.MockDeckDataAccessObject;
-import data_access.MockFlashcardDataAccessObject;
 import data_access.DeckDataAccessObject;
 import data_access.FileDataAccessObject;
 import entity.DeckFactory;
@@ -16,6 +14,9 @@ import interface_adapter.create_flashcard.CreateFlashcardViewModel;
 import interface_adapter.get_all_decks.GetAllDecksController;
 import interface_adapter.get_all_decks.GetAllDecksPresenter;
 import interface_adapter.get_all_decks.GetAllDecksViewModel;
+import interface_adapter.get_all_saved_decks.GetAllSavedDecksController;
+import interface_adapter.get_all_saved_decks.GetAllSavedDecksPresenter;
+import interface_adapter.get_all_saved_decks.GetAllSavedDecksViewModel;
 import interface_adapter.get_deck.GetDeckController;
 import interface_adapter.get_deck.GetDeckPresenter;
 import interface_adapter.get_deck.deck_view.GetDeckViewModel;
@@ -32,6 +33,9 @@ import use_case.create_flashcard.CreateFlashcardOutputBoundary;
 import use_case.get_all_decks.GetAllDecksInputBoundary;
 import use_case.get_all_decks.GetAllDecksInteractor;
 import use_case.get_all_decks.GetAllDecksOutputBoundary;
+import use_case.get_all_saved_decks.GetAllSavedDecksInputBoundary;
+import use_case.get_all_saved_decks.GetAllSavedDecksInteractor;
+import use_case.get_all_saved_decks.GetAllSavedDecksOutputBoundary;
 import use_case.get_deck.GetDeckInputBoundary;
 import use_case.get_deck.GetDeckInteractor;
 import use_case.get_deck.GetDeckOutputBoundary;
@@ -77,6 +81,9 @@ public class AppBuilder {
     private CreateDeckView createDeckView;
     private CreateDeckViewModel createDeckViewModel;
 
+    private ImportView importView;
+    private GetAllSavedDecksViewModel getAllSavedDecksViewModel;
+
     public AppBuilder() {
         cardPanel.setLayout(cardLayout);
     }
@@ -114,6 +121,13 @@ public class AppBuilder {
         createFlashcardViewModel = new CreateFlashcardViewModel();
         createFlashcardView = new CreateFlashcardView(createFlashcardViewModel);
         cardPanel.add(createFlashcardView, CreateFlashcardViewModel.VIEW_NAME);
+        return this;
+    }
+
+    public AppBuilder addImportView() {
+        getAllSavedDecksViewModel = new GetAllSavedDecksViewModel();
+        importView = new ImportView(getAllSavedDecksViewModel);
+        cardPanel.add(importView, GetAllSavedDecksViewModel.VIEW_NAME);
         return this;
     }
 
@@ -178,6 +192,18 @@ public class AppBuilder {
 
         SaveDeckController controller = new SaveDeckController(saveDeckInteractor);
         deckView.setSaveDeckController(controller);
+        return this;
+    }
+
+    public AppBuilder addGetAllSavedDecksUseCase() {
+        final GetAllSavedDecksOutputBoundary getAllSavedDecksOutputBoundary =
+                new GetAllSavedDecksPresenter(getAllSavedDecksViewModel, viewManagerModel);
+        final GetAllSavedDecksInputBoundary getAllSavedDecksInteractor =
+                new GetAllSavedDecksInteractor(fileDataAccessObject, getAllSavedDecksOutputBoundary);
+
+        GetAllSavedDecksController controller = new GetAllSavedDecksController(getAllSavedDecksInteractor);
+        importView.setGetAllSavedDecksController(controller);
+        homescreenView.setGetAllSavedDecksController(controller);
         return this;
     }
 
