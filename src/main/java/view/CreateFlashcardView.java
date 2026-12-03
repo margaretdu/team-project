@@ -148,6 +148,12 @@ public class CreateFlashcardView extends JPanel implements ActionListener, Creat
         final CreateFlashcardState currentState =
                 createFlashcardViewModel.getState();
 
+        questionInputField.setText("");
+        answerInputField.setText("");
+
+        currentState.setQuestion("");
+        currentState.setAnswer("");
+
         getDeckController.execute(
                 currentState.getDeckName(),
                 "deckView"
