@@ -30,17 +30,22 @@ public class DeckDataAccessObject implements CreateDeckDataAccessInterface,
         this.decks = new ArrayList<>();
 
         File folder = new File(FileDataAccessObject.DIRECTORY.toString());
-        File[] files = folder.listFiles();
+        if (!folder.exists() || !folder.isDirectory()) { return; }
 
-        if (files != null) {
-            for (File file : files) {
-                if (file.isFile()) {
-                    String name = file.getName();
-                    Deck deck = FileDataAccessObject.get(name);
+        File[] files = folder.listFiles();
+        if (files == null) { return; }
+
+        for (File file : files) {
+            if (file.isFile() && file.getName().endsWith(fileExtension)) {
+                String name = file.getName();
+                Deck deck = FileDataAccessObject.get(name);
+
+                if (deck != null) {
                     this.decks.add(deck);
                 }
             }
         }
+
     }
 
     @Override
