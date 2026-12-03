@@ -12,11 +12,6 @@ public class CreateFlashcardViewModel {
     public static final String QUESTION_LABEL = "Type question";
     public static final String ANSWER_LABEL = "Type answer";
 
-    public static final String CREATEFLASHCARD_BUTTON_LABEL = "Create flashcard";
-    public static final String CANCEL_BUTTON_LABEL = "Cancel";
-
-    public static final String TO_HOMESCREEN_BUTTON_LABEL = "Go to Homescreen";
-
     private final List<CreateFlashcardViewModelListener> listeners = new ArrayList<>();
 
     public static final String VIEW_NAME = "create flashcard";
@@ -29,8 +24,8 @@ public class CreateFlashcardViewModel {
 
     public void addListener(CreateFlashcardViewModelListener listener) { listeners.add(listener); }
 
-    public void notifyStateChanged(){
-        for (CreateFlashcardViewModelListener listener : listeners){
+    public void notifyStateChanged() {
+        for (CreateFlashcardViewModelListener listener : listeners) {
             listener.stateChanged();
         }
     }

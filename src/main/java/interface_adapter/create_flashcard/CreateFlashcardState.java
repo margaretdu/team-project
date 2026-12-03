@@ -23,9 +23,9 @@ public class CreateFlashcardState {
 
     public void setQuestionError(String questionError) { this.questionError = questionError; }
 
-    public void setAnswerError(String answerError) {this.answerError = answerError; }
+    public void setAnswerError(String answerError) { this.answerError = answerError; }
 
-    public void setDeckName(String name) { this.deckName = name;}
+    public void setDeckName(String name) { this.deckName = name; }
 
     private boolean success = false;
 
@@ -41,7 +41,7 @@ public class CreateFlashcardState {
     public String toString() {
         return "CreateFlashcardState{"
                 + "question='" + question + '\''
-                +", answer='" + answer + '\''
+                + ", answer='" + answer + '\''
                 + '}';
     }
 }

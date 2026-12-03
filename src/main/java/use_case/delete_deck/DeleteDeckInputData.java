@@ -5,5 +5,5 @@ public class DeleteDeckInputData {
     public DeleteDeckInputData(String name) {
         this.name = name;
     }
-    public String getName() {return name;}
+    public String getName() { return name; }
 }

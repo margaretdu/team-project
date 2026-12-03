@@ -13,11 +13,11 @@ public class CreateDeckInputData {
         this.flashcards = new ArrayList<>();
     }
 
-    String getName(){
+    String getName() {
         return name;
     }
 
-    ArrayList<Flashcard> getFlashcards(){
+    ArrayList<Flashcard> getFlashcards() {
         return flashcards;
     }
 }
