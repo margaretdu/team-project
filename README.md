@@ -1,4 +1,4 @@
-# Flashcards
+# StudyWizard
 
 ## Table of Contents
 
@@ -21,7 +21,7 @@
   | Team Member | GitHub |
   |-------------|--------------|
   | Maria Shamshurina | [mashasci-hash](https://github.com/mashasci-hash)|
-  | Janica Krznaric | [jkrz15](https://github.com/jkrz15)|
+  | Janica Krznaric | [jkrz15](https://github.com/jkrz15) (note name may appear as "JK" in git logs)|
   | Margaret Du | [margaretdu](https://github.com/margaretdu)|
   | Roy Chen | [roy-chen2](https://github.com/roy-chen2)|
 ---
@@ -51,8 +51,6 @@ As a user, I want to view the definition of an unfamiliar word in a flashcard in
 ### User Story 4
 As a user, I want to import and export flashcards so that I can send flashcards to other people or create cards using external editors.
 - Corresponding Use Cases: [Use Case 12](#use-case-12), [Use Case 13](#use-case-13)
-### User Story 5
-As a user, I want to search different decks and flashcards so that I can find specific study materials. (extra)
 
 ---
 ## Use Cases
@@ -218,12 +216,10 @@ User selected View:
 This was included as one use case since the same interactor and logic is used for both views.
 </details>
 
-### Use Case 11
-Search Decks
 ### Use Case 12
-Import Flashcards from CSV
+Import Flashcards
 ### Use Case 13
-Export Flashcards to CSV
+Export Flashcards
 ### Use Case 14
 Define word (Dictionary API)
 
@@ -265,15 +261,26 @@ Define word (Dictionary API)
 
 ---
 ## Design Diagrams
-### UML Class Diagram
+### UML Class Diagrams
 
----
-### Sequence Diagrams
 
 ---
 ## How to Run
-[Instructions for running the program.]
+### Using IDE
+Select the run configuration `Flashcards` to run the program.
+
+### Using the Terminal
+
+Compile the code
+
+```bash
+mvn compile
+```
+
+To run the code
+
+```bash
+mvn exec:java -Dexec.mainClass="app.Main"
+```
 
 ---
-## Notes
-[Any additional project information.]
