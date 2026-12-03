@@ -11,11 +11,4 @@ public interface ImportDeckDataAccessInterface {
      * @param deck the deck to add
      */
     void addDeck(Deck deck);
-
-    /**
-     * Returns the deck saved in the file with the given filename
-     * @param filename the filename of the file that the deck is saved in
-     * @return the deck saved in the file with the given filename, or null if such a file does not exist.
-     */
-    Deck get(String filename);
 }

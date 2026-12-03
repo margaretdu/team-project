@@ -41,9 +41,10 @@ public class CreateDeckView extends JPanel implements ActionListener, CreateDeck
         nameStuff.setFont(new Font(AppTheme.FONT_NAME, Font.PLAIN, AppTheme.FONT_SIZE));
         final LabelTextPanel nameText = new LabelTextPanel(
                 nameStuff, nameInputField);
-
+        nameText.setOpaque(false);
 
         final JPanel buttons = new JPanel();
+        buttons.setOpaque(false);
         JButton createDeck = new FormattedButton("Create Deck");
         buttons.add(createDeck);
         JButton cancel = new FormattedButton("Cancel");

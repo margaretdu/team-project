@@ -12,11 +12,4 @@ public interface SaveDeckDataAccessInterface {
      * @return the deck with the given name
      */
     Deck getDeck(String name);
-
-    /**
-     * Saves the deck.
-     * @param deck the deck to save
-     * @param filename the name of the file the deck will be saved in
-     */
-    void save(Deck deck, String filename);
 }

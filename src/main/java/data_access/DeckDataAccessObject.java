@@ -2,11 +2,15 @@ package data_access;
 
 import entity.Deck;
 import entity.Flashcard;
+import org.json.JSONException;
 import use_case.create_deck.CreateDeckDataAccessInterface;
 import use_case.create_flashcard.CreateFlashcardFlashcardDataAccessInterface;
+import use_case.delete_deck.DeleteDeckDataAccessInterface;
+import use_case.delete_flashcard.DeleteFlashcardDataAccessInterface;
 import use_case.get_all_decks.GetAllDecksDataAccessInterface;
 import use_case.get_deck.GetDeckDataAccessInterface;
 
+import java.io.File;
 import java.util.List;
 import java.util.ArrayList;
 
@@ -16,18 +20,42 @@ import java.util.ArrayList;
 public class DeckDataAccessObject implements CreateDeckDataAccessInterface,
                                              CreateFlashcardFlashcardDataAccessInterface,
                                              GetAllDecksDataAccessInterface,
-                                             GetDeckDataAccessInterface {
+                                             GetDeckDataAccessInterface,
+                                            DeleteFlashcardDataAccessInterface,
+                                            DeleteDeckDataAccessInterface {
 
     private List<Deck> decks;
+    private static final String FILE_EXTENSION = ".json";
 
     public DeckDataAccessObject() {
         this.decks = new ArrayList<>();
+
+        File folder = new File(FileDataAccessObject.DIRECTORY.toString());
+        if (!folder.exists() || !folder.isDirectory()) { return; }
+
+        File[] files = folder.listFiles();
+        if (files == null) { return; }
+
+        for (File file : files) {
+            if (file.isFile() && file.getName().endsWith(FILE_EXTENSION)) {
+                String name = file.getName();
+
+                try {
+                    Deck deck = FileDataAccessObject.get(name);
+
+                    if (deck != null) {
+                        this.decks.add(deck);
+                    }
+                } catch (JSONException ex) { /* If unable to parse JSON do not add deck */ }
+            }
+        }
+
     }
 
     @Override
     public boolean existsByName(String name) {
         for (int i = 0; i < decks.size(); i++) {
-            if (decks.get(i).getName().equals(name)) return true;
+            if (decks.get(i).getName().equals(name)) { return true; }
         }
         return false;
     }
@@ -35,32 +63,34 @@ public class DeckDataAccessObject implements CreateDeckDataAccessInterface,
     @Override
     public void save(Deck deck) {
         this.decks.add(deck);
+        FileDataAccessObject.save(deck, deck.getName() + FILE_EXTENSION);
     }
 
     @Override
     public Deck getDeck(String name) {
         for (int i = 0; i < decks.size(); i++) {
-            if (decks.get(i).getName().equals(name)) return decks.get(i);
+            if (decks.get(i).getName().equals(name)) { return decks.get(i); }
         }
         return null;
     }
 
     @Override
     public boolean existsByQuestion(String name, String question) {
-        if (!existsByName(name)) return false;
+        if (!existsByName(name)) { return false; }
         List<Flashcard> flashcards = getDeck(name).getFlashcards();
 
         for (int i = 0; i < flashcards.size(); i++) {
-            if (flashcards.get(i).getQuestion().equals(question)) return true;
+            if (flashcards.get(i).getQuestion().equals(question)) { return true; }
         }
         return false;
     }
 
     @Override
     public void save(String name, Flashcard flashcard) {
-        if (!existsByName(name)) return;
+        if (!existsByName(name)) { return; }
         Deck deck = getDeck(name);
         deck.addFlashcard(flashcard);
+        FileDataAccessObject.save(deck, deck.getName() + FILE_EXTENSION);
     }
 
     @Override
@@ -70,11 +100,27 @@ public class DeckDataAccessObject implements CreateDeckDataAccessInterface,
 
     @Override
     public boolean noAvailableDecks() {
-        return !this.decks.isEmpty();
+        return this.decks.isEmpty();
     }
 
     @Override
     public boolean deckExists(String name) {
         return existsByName(name);
+    }
+
+    @Override
+    public void deleteFlashcard(String deckName, String question) {
+        Deck deck = getDeck(deckName);
+
+        if (deck != null) {
+            deck.removeFlashcard(question);
+        }
+        FileDataAccessObject.save(deck, deck.getName() + FILE_EXTENSION);
+    }
+
+    @Override
+    public void deleteDeck(String name) {
+        decks.removeIf(deck -> deck.getName().equals(name));
+        FileDataAccessObject.deleteDeck(name);
     }
 }

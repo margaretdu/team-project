@@ -1,4 +1,12 @@
-# Flashcards
+# StudyWizard
+
+| Homescreen | Deck View |
+| ------------- | ------------- |
+| ![homescreen view](images/homescreenView.png)  | ![deck view](images/deckView.png) |
+
+| Study View  | Flipped Flashcard |
+| ------------- | ------------- |
+|![study view](images/studyView.png) | ![study view flipped flashcard](images/studyViewFlipped.png)|
 
 ## Table of Contents
 
@@ -11,7 +19,6 @@
 - [API Usage](#api-usage)
 - [Design Diagrams](#design-diagrams)
 - [How to Run](#how-to-run-complete-later-after-implementation)
-- [Notes](#notes)
 
 ---
 
@@ -21,7 +28,7 @@
   | Team Member | GitHub |
   |-------------|--------------|
   | Maria Shamshurina | [mashasci-hash](https://github.com/mashasci-hash)|
-  | Janica Krznaric | [jkrz15](https://github.com/jkrz15)|
+  | Janica Krznaric | [jkrz15](https://github.com/jkrz15) (note name may appear as "JK" in git logs)|
   | Margaret Du | [margaretdu](https://github.com/margaretdu)|
   | Roy Chen | [roy-chen2](https://github.com/roy-chen2)|
 ---
@@ -51,8 +58,6 @@ As a user, I want to view the definition of an unfamiliar word in a flashcard in
 ### User Story 4
 As a user, I want to import and export flashcards so that I can send flashcards to other people or create cards using external editors.
 - Corresponding Use Cases: [Use Case 12](#use-case-12), [Use Case 13](#use-case-13)
-### User Story 5
-As a user, I want to search different decks and flashcards so that I can find specific study materials. (extra)
 
 ---
 ## Use Cases
@@ -218,12 +223,10 @@ User selected View:
 This was included as one use case since the same interactor and logic is used for both views.
 </details>
 
-### Use Case 11
-Search Decks
 ### Use Case 12
-Import Flashcards from CSV
+Import Flashcards
 ### Use Case 13
-Export Flashcards to CSV
+Export Flashcards
 ### Use Case 14
 Define word (Dictionary API)
 
@@ -265,15 +268,160 @@ Define word (Dictionary API)
 
 ---
 ## Design Diagrams
-### UML Class Diagram
-
+General Project Diagram
+```mermaid
 ---
-### Sequence Diagrams
+config:
+    class:
+        hideEmptyMembersBox: true
+    themeCSS: |
+        /* Target the namespace box regardless of Mermaid version */
+        [id*="FrameworksAndDrivers"] rect {
+          fill: #e8f1fa !important;
+          stroke: #5c8ec4 !important;
+          stroke-width: 2px !important;
+        }
+        /* Target the namespace title text */
+        [id*="FrameworksAndDrivers"] text,
+        [id*="FrameworksAndDrivers"] .nodeLabel,
+        [id*="FrameworksAndDrivers"] p {
+          fill: #e8f1fa !important;
+          color: #5c8ec4 !important;
+        }
+        
+        [id*="InterfaceAdapters"] rect {
+          fill: #e6f5ec !important;
+          stroke: #56a375 !important;
+          stroke-width: 2px !important;
+        }
+        [id*="InterfaceAdapters"] text,
+        [id*="InterfaceAdapters"] .nodeLabel,
+        [id*="InterfaceAdapters"] p {
+          fill: #e6f5ec !important;
+          color: #56a375 !important;
+        }
+        
+        [id*="ApplicationBusinessRules"] rect {
+          fill: #fce8e8 !important;
+          stroke: #cc5c5c !important;
+          stroke-width: 2px !important;
+        }
+        [id*="ApplicationBusinessRules"] text,
+        [id*="ApplicationBusinessRules"] .nodeLabel,
+        [id*="ApplicationBusinessRules"] p {
+          fill: #fce8e8 !important;
+          color: #cc5c5c !important;
+        }
+        
+        g.node path,
+        g.node rect,
+        g.node polygon,
+        .node .label-container,
+        g.classGroup rect,
+        g.classGroup path {
+          fill: #ffffff !important;
+          stroke: #334155 !important;
+          stroke-width: 1.5px !important;
+        }
+    
+        /* 3. Class text color */
+        g.node .nodeLabel,
+        g.node p,
+        g.classGroup text {
+          fill: #0f172a !important;
+          color: #0f172a !important;
+        }
+---
+
+classDiagram
+    direction LR
+    namespace InterfaceAdapters {
+        class ViewModel["View Model"]
+        class Controller
+        class Presenter
+    }
+
+    namespace FrameworksAndDrivers1 {
+        class View
+    }
+    
+    namespace ApplicationBusinessRules {
+        class InputData
+        class InputBoundary
+        class OutputBoundary
+        class OutputData
+        class UseCaseInteractor
+        class DataAccessInterface
+    }
+
+    namespace Entities {
+        class Deck
+        class Flashcard
+    }
+
+    namespace FrameworksAndDrivers2 {
+        class DeckDataAccessObject["Deck Data Access Object"]
+        class FileDataAccessObject["File Data Access Object"]
+        class LocalStorage
+    }
+
+
+
+    %% arrows
+    View --> ViewModel
+    View --> Controller
+    
+    DataAccessInterface <|-- DeckDataAccessObject
+    LocalStorage <-- DeckDataAccessObject
+    DeckDataAccessObject --> Deck
+    DeckDataAccessObject --> Flashcard
+    
+    DataAccessInterface <|-- FileDataAccessObject
+    LocalStorage <-- FileDataAccessObject
+    FileDataAccessObject --> Deck
+    FileDataAccessObject --> Flashcard
+    
+    FileDataAccessObject --> DeckDataAccessObject
+
+    ViewModel <-- Presenter
+    Presenter --> OutputBoundary
+    Presenter --> OutputData
+    
+    InputData <-- Controller
+    InputBoundary <-- Controller
+
+    InputData <-- UseCaseInteractor
+    InputBoundary <|-- UseCaseInteractor
+    
+    OutputBoundary <-- UseCaseInteractor
+    OutputData <-- UseCaseInteractor
+    
+    DataAccessInterface <-- UseCaseInteractor
+    
+    Deck <-- UseCaseInteractor
+    Flashcard <-- UseCaseInteractor
+```
+
+### UML Class Diagrams
+
 
 ---
 ## How to Run
-[Instructions for running the program.]
+### Using IDE
+Select the run configuration `Flashcards` to run the program.
+
+### Using the Terminal
+
+Compile the code
+
+```bash
+mvn compile
+```
+
+To run the code
+
+```bash
+mvn exec:java -D exec.mainClass=app.Main
+```
 
 ---
-## Notes
-[Any additional project information.]
