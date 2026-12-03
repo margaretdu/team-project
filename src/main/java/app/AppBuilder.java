@@ -1,7 +1,6 @@
 package app;
 
-import data_access.MockDeckDataAccessObject;
-import data_access.MockFlashcardDataAccessObject;
+import data_access.DeckDataAccessObject;
 import entity.DeckFactory;
 import entity.FlashcardFactory;
 import interface_adapter.ViewManagerModel;
@@ -48,22 +47,19 @@ import use_case.delete_deck.DeleteDeckOutputBoundary;
 
 import javax.swing.*;
 import java.awt.*;
+import java.net.URL;
 
 public class AppBuilder {
     private final JPanel cardPanel = new JPanel();
     private final CardLayout cardLayout = new CardLayout();
-    final DeckFactory deckFactory = new DeckFactory();
-    final ViewManagerModel viewManagerModel = new ViewManagerModel();
+    private final DeckFactory deckFactory = new DeckFactory();
+    private final ViewManagerModel viewManagerModel = new ViewManagerModel();
 
     // initializing this adds it as a listener to viewManagerModel so this line is needed
-    ViewManager viewManager = new ViewManager(cardPanel, cardLayout, viewManagerModel);
-
-    // set which data access implementation to use, can be any
-    // of the classes from the data_access package
+    private ViewManager viewManager = new ViewManager(cardPanel, cardLayout, viewManagerModel);
 
     // DAO version using local file storage
-    final MockDeckDataAccessObject deckDataAccessObject = new MockDeckDataAccessObject(deckFactory);
-    final MockFlashcardDataAccessObject flashcardDataAccessObject = new MockFlashcardDataAccessObject(deckDataAccessObject);
+    private final DeckDataAccessObject deckDataAccessObject = new DeckDataAccessObject();
 
     private HomescreenView homescreenView;
     private GetAllDecksViewModel getAllDecksViewModel;
@@ -116,7 +112,7 @@ public class AppBuilder {
         return this;
     }
 
-    public AppBuilder addCreateFlashcardView(){
+    public AppBuilder addCreateFlashcardView() {
         createFlashcardViewModel = new CreateFlashcardViewModel();
         createFlashcardView = new CreateFlashcardView(createFlashcardViewModel);
         cardPanel.add(createFlashcardView, CreateFlashcardViewModel.VIEW_NAME);
@@ -157,7 +153,7 @@ public class AppBuilder {
                 createFlashcardViewModel);
         FlashcardFactory flashcardFactory = new FlashcardFactory();
         final CreateFlashcardInputBoundary createFlashcardInteractor = new CreateFlashcardInteractor(
-                flashcardDataAccessObject, createFlashcardOutputBoundary, flashcardFactory);
+                deckDataAccessObject, createFlashcardOutputBoundary, flashcardFactory);
 
         CreateFlashcardController controller = new CreateFlashcardController(createFlashcardInteractor);
         createFlashcardView.setCreateFlashcardController(controller);
@@ -169,7 +165,7 @@ public class AppBuilder {
         final CreateDeckOutputBoundary createDeckOutputBoundary = new CreateDeckPresenter(viewManagerModel,
                 createDeckViewModel);
         final CreateDeckInputBoundary createDeckInteractor = new CreateDeckInteractor(
-                flashcardDataAccessObject, createDeckOutputBoundary, new DeckFactory());
+                deckDataAccessObject, createDeckOutputBoundary, new DeckFactory());
 
         CreateDeckController controller = new CreateDeckController(createDeckInteractor);
         createDeckView.setCreateDeckController(controller);
@@ -218,11 +214,40 @@ public class AppBuilder {
         return this;
     }
 
+    // set taskbar and window icon
+    public void addAppIcon(JFrame frame) {
+        URL iconURL = getClass().getResource("/StudyWizardIcon.png");
+        if (iconURL != null) {
+            ImageIcon icon = new ImageIcon(iconURL);
+            frame.setIconImage(icon.getImage());
+        }
+    }
+
+    // add icon panel to side of app
+    public JPanel addIconPanel() {
+        JPanel titlePanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
+        titlePanel.setBackground(AppTheme.BG_SECONDARY);
+
+        int size = 40;
+        ImageIcon rawIcon = new ImageIcon("src/main/resources/StudyWizardIcon.png");
+        Image scaledImg = rawIcon.getImage().getScaledInstance(size, size, Image.SCALE_SMOOTH);
+        ImageIcon squareIcon = new ImageIcon(scaledImg);
+
+        JLabel icon = new JLabel(squareIcon);
+        icon.setBorder(BorderFactory.createEmptyBorder(10, 5, 10, 5));
+
+        titlePanel.add(icon);
+        return titlePanel;
+    }
+
     public JFrame build() {
-        final JFrame application = new JFrame("Flashcards");
+        final JFrame application = new JFrame("StudyWizard");
         application.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
 
+        application.setLayout(new BoxLayout(application.getContentPane(), BoxLayout.X_AXIS));
+        application.add(addIconPanel());
         application.add(cardPanel);
+        addAppIcon(application);
 
         viewManagerModel.setState(GetAllDecksViewModel.VIEW_NAME);
         viewManagerModel.notifyViewChanged();
@@ -237,6 +262,6 @@ public class AppBuilder {
     public void setGUI() {
         try {
             UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-        } catch (Exception ignored) { /* if not supported then ignore */}
+        } catch (Exception ignored) { /* if not supported then ignore */ }
     }
 }
