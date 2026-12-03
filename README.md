@@ -423,7 +423,7 @@ mvn compile
 To run the code
 
 ```bash
-mvn exec:java -Dexec.mainClass="app.Main"
+mvn exec:java -D exec.mainClass=app.Main
 ```
 
 ---
