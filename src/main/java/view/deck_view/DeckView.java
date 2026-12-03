@@ -122,7 +122,7 @@ public class DeckView extends JPanel implements GetDeckViewModelListener {
         JList<SwingDeck> flashcards = new JList<>(deckModel) {
             // used so JList will wrap text and resize with the window
             @Override
-            public boolean getScrollableTracksViewportWidth () { return true; }
+            public boolean getScrollableTracksViewportWidth() { return true; }
         };
         flashcards.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         flashcards.addListSelectionListener(event -> {
@@ -171,11 +171,11 @@ public class DeckView extends JPanel implements GetDeckViewModelListener {
                 if (SwingUtilities.isRightMouseButton(e)) {
                     // get closest index in JList to mouseclick
                     int index = flashcards.locationToIndex(e.getPoint());
-                    if (index == -1) return;
+                    if (index == -1) { return; }
 
                     // check if mouseclick is within list item
                     Rectangle cellBounds = flashcards.getCellBounds(index, index);
-                    if (cellBounds == null || !cellBounds.contains(e.getPoint())) return;
+                    if (cellBounds == null || !cellBounds.contains(e.getPoint())) { return; }
 
                     // get word from SwingDeckRenderer
                     SwingDeck deck = deckModel.getElementAt(index);
@@ -187,9 +187,10 @@ public class DeckView extends JPanel implements GetDeckViewModelListener {
                     // check that clickedWord is not whitespace
                     if (clickedWord != null && !clickedWord.isEmpty()) {
                         showDefinePopup(flashcards, e.getX(), e.getY(), clickedWord);
+                    }
                 }
             }
-        }});
+        });
 
         // scroll pane
         JScrollPane scrollPane = new JScrollPane(flashcards);

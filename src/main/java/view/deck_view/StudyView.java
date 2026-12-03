@@ -179,7 +179,7 @@ public class StudyView extends JPanel implements StudyViewModelListener {
     private void updateText(String text) {
         int cardWidth = flashcard.getWidth();
         int cardHeight = flashcard.getHeight();
-        if (cardWidth <= 0 || cardHeight <= 0) return;
+        if (cardWidth <= 0 || cardHeight <= 0) { return; }
 
         // available space inside flashcard border
         Insets insets = flashcard.getInsets(); // border

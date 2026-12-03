@@ -23,8 +23,7 @@ public class GetAllDecksInteractor implements GetAllDecksInputBoundary {
     public void execute() {
         if (deckDataAccessObject.noAvailableDecks()) {
             getAllDecksPresenter.prepareEmptyView("No Flashcard Decks have been added");
-        }
-        else {
+        } else {
             final List<Deck> decks = deckDataAccessObject.getAllDecks();
             final Map<String, Integer> decksWithCount = new HashMap<>();
 

@@ -11,7 +11,7 @@ import java.util.Map;
 /**
  * The GetDeck Interactor.
  */
-public class GetDeckInteractor implements GetDeckInputBoundary{
+public class GetDeckInteractor implements GetDeckInputBoundary {
     private final GetDeckDataAccessInterface deckDataAccessObject;
     private final GetDeckOutputBoundary getDeckPresenter;
 

@@ -44,7 +44,7 @@ public class HomescreenView extends JPanel implements GetAllDecksViewModelListen
         private final String name;
         private final int count;
 
-        public SwingDeck(String name, int count) {
+        SwingDeck(String name, int count) {
             this.name = name;
             this.count = count;
         }
@@ -99,8 +99,9 @@ public class HomescreenView extends JPanel implements GetAllDecksViewModelListen
         // create deck button
         createDeckButton = new FormattedButton("Create Deck");
         createDeckButton.setEnabled(true); // Enabled by default
-        createDeckButton.addActionListener(evt ->
-                createDeckController.switchToCreateDeckView());
+        createDeckButton.addActionListener(evt -> {
+            createDeckController.switchToCreateDeckView();
+        });
 
         // delete deck button and its listener
         deleteButton = new FormattedButton("Delete");
@@ -137,17 +138,20 @@ public class HomescreenView extends JPanel implements GetAllDecksViewModelListen
         });
 
         // footer panel
-        JPanel footerPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
+//        JPanel footerPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
+        JPanel footerPanel = new JPanel();
+        footerPanel.setLayout(new BoxLayout(footerPanel, BoxLayout.LINE_AXIS));
         footerPanel.setBackground(AppTheme.BG_COLOR);
-        footerPanel.add(viewButton);
-        footerPanel.add(Box.createHorizontalStrut(10));
-        footerPanel.add(studyButton);
-        footerPanel.add(Box.createHorizontalStrut(10));
+
         footerPanel.add(createDeckButton);
         footerPanel.add(Box.createHorizontalStrut(10));
         footerPanel.add(deleteButton);
+        footerPanel.add(Box.createHorizontalStrut(10));
 
-
+        footerPanel.add(Box.createHorizontalGlue());
+        footerPanel.add(viewButton);
+        footerPanel.add(Box.createHorizontalStrut(10));
+        footerPanel.add(studyButton);
 
         centerLayout.show(centerPanel, "LIST");
 
@@ -164,7 +168,7 @@ public class HomescreenView extends JPanel implements GetAllDecksViewModelListen
         private final JLabel nameLabel = new JLabel();
         private final JLabel countLabel = new JLabel();
 
-        public SwingDeckRenderer() {
+        SwingDeckRenderer() {
             setLayout(new BorderLayout(200, 0));
             setBorder(new EmptyBorder(10, 14, 10, 14));
 
