@@ -94,7 +94,7 @@ public class FileDataAccessObject implements SaveDeckDataAccessInterface,
         try {
             JSONObject deckObject = new JSONObject(Files.readString(DIRECTORY.resolve(filename)));
             return parseJSON(deckObject);
-        } catch (IOException | JSONException ex) {
+        } catch (IOException ex) {
             return null;
         }
     }

@@ -2,6 +2,7 @@ package data_access;
 
 import entity.Deck;
 import entity.Flashcard;
+import org.json.JSONException;
 import use_case.create_deck.CreateDeckDataAccessInterface;
 import use_case.create_flashcard.CreateFlashcardFlashcardDataAccessInterface;
 import use_case.delete_deck.DeleteDeckDataAccessInterface;
@@ -24,7 +25,7 @@ public class DeckDataAccessObject implements CreateDeckDataAccessInterface,
                                             DeleteDeckDataAccessInterface {
 
     private List<Deck> decks;
-    private final String fileExtension = ".json";
+    private static final String FILE_EXTENSION = ".json";
 
     public DeckDataAccessObject() {
         this.decks = new ArrayList<>();
@@ -36,13 +37,16 @@ public class DeckDataAccessObject implements CreateDeckDataAccessInterface,
         if (files == null) { return; }
 
         for (File file : files) {
-            if (file.isFile() && file.getName().endsWith(fileExtension)) {
+            if (file.isFile() && file.getName().endsWith(FILE_EXTENSION)) {
                 String name = file.getName();
-                Deck deck = FileDataAccessObject.get(name);
 
-                if (deck != null) {
-                    this.decks.add(deck);
-                }
+                try {
+                    Deck deck = FileDataAccessObject.get(name);
+
+                    if (deck != null) {
+                        this.decks.add(deck);
+                    }
+                } catch (JSONException ex) { /* If unable to parse JSON do not add deck */ }
             }
         }
 
@@ -59,7 +63,7 @@ public class DeckDataAccessObject implements CreateDeckDataAccessInterface,
     @Override
     public void save(Deck deck) {
         this.decks.add(deck);
-        FileDataAccessObject.save(deck, deck.getName() + fileExtension);
+        FileDataAccessObject.save(deck, deck.getName() + FILE_EXTENSION);
     }
 
     @Override
@@ -86,7 +90,7 @@ public class DeckDataAccessObject implements CreateDeckDataAccessInterface,
         if (!existsByName(name)) { return; }
         Deck deck = getDeck(name);
         deck.addFlashcard(flashcard);
-        FileDataAccessObject.save(deck, deck.getName() + fileExtension);
+        FileDataAccessObject.save(deck, deck.getName() + FILE_EXTENSION);
     }
 
     @Override
@@ -111,7 +115,7 @@ public class DeckDataAccessObject implements CreateDeckDataAccessInterface,
         if (deck != null) {
             deck.removeFlashcard(question);
         }
-        FileDataAccessObject.save(deck, deck.getName() + fileExtension);
+        FileDataAccessObject.save(deck, deck.getName() + FILE_EXTENSION);
     }
 
     @Override
