@@ -17,12 +17,16 @@ public class DefineHighlightedView extends JPanel implements ActionListener, Def
     private DefineHighlightedController defineHighlightedController = null;
 
     private JLabel title_label = new JLabel();
-    private JLabel definition_label = new JLabel();
+    private JTextArea definition = new JTextArea(4, 10);
+    private JDialog popup_dialog;
 
     public DefineHighlightedView(DefineHighlightedViewModel defineHighlightedViewModel) {
         this.defineHighlightedViewModel = defineHighlightedViewModel;
         defineHighlightedViewModel.addListener(this);
         DefineHighlightedState state = defineHighlightedViewModel.getState();
+
+        definition.setWrapStyleWord(true);
+        definition.setLineWrap(true);
 
         fillLabelText(state);
         renderLabels();
@@ -34,6 +38,13 @@ public class DefineHighlightedView extends JPanel implements ActionListener, Def
         DefineHighlightedState state = defineHighlightedViewModel.getState();
         fillLabelText(state);
         renderLabels();
+
+        popup_dialog = new JDialog((Frame) null, state.getWord());
+        popup_dialog.setContentPane(this);
+
+        popup_dialog.setVisible(true);
+        popup_dialog.toFront();
+        popup_dialog.setSize(300, 100);
     }
 
     @Override
@@ -50,20 +61,20 @@ public class DefineHighlightedView extends JPanel implements ActionListener, Def
         String definition = state.getDefinition();
 
         this.title_label.setText("Definition of " + word + ":");
-        this.definition_label.setText(definition);
+        this.definition.setText(definition);
 
         this.setLayout(new BorderLayout(50, 7));
         this.setBorder(new EmptyBorder(20, 20, 20, 20));
         this.setBackground(AppTheme.BG_COLOR);
         this.add(title_label, BorderLayout.NORTH);
-        this.add(definition_label, BorderLayout.CENTER);
+        this.add(this.definition, BorderLayout.CENTER);
     }
 
     private void renderLabels() {
         title_label.setFont(new Font(AppTheme.FONT_NAME, Font.BOLD, AppTheme.FONT_SIZE_TITLE));
         title_label.setForeground(AppTheme.TEXT_PRIMARY);
 
-        definition_label.setFont(new Font(AppTheme.FONT_NAME, Font.BOLD, AppTheme.FONT_SIZE_SMALL));
-        definition_label.setForeground(AppTheme.TEXT_PRIMARY);
+        definition.setFont(new Font(AppTheme.FONT_NAME, Font.BOLD, AppTheme.FONT_SIZE_SMALL));
+        definition.setForeground(AppTheme.TEXT_PRIMARY);
     }
 }

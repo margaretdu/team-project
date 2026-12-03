@@ -142,7 +142,6 @@ public class AppBuilder {
     public AppBuilder addDefineHighlightedView() {
         defineHighlightedViewModel = new DefineHighlightedViewModel();
         defineHighlightedView = new DefineHighlightedView(defineHighlightedViewModel);
-        cardPanel.add(defineHighlightedView, DefineHighlightedViewModel.VIEW_NAME);
         return this;
     }
 
@@ -273,7 +272,7 @@ public class AppBuilder {
                 defineHighlightedPresenter);
 
         DefineHighlightedController controller = new DefineHighlightedController(defineHighlightedInteractor);
-        // deckView.setDefineHighlightedController(controller);
+        deckView.setDefineHighlightedController(controller);
         defineHighlightedView.setDefineHighlightedController(controller);
         return this;
     }
