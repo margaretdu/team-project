@@ -19,6 +19,7 @@ public class Main {
                 .addCreateFlashcardUseCase()
                 .addSaveDeckUseCase()
                 .addGetAllSavedDecksUseCase()
+                .addImportDeckUseCase()
                 .addDeleteFlashcardUseCase()
                 .addDeleteDeckUseCase()
                 .build();

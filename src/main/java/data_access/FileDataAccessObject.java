@@ -2,6 +2,7 @@ package data_access;
 
 import entity.Deck;
 import entity.Flashcard;
+import org.json.JSONException;
 import use_case.get_all_saved_decks.GetAllSavedDecksDataAccessInterface;
 import use_case.import_deck.ImportDeckDataAccessInterface;
 import use_case.save_deck.SaveDeckDataAccessInterface;
@@ -53,21 +54,26 @@ public class FileDataAccessObject implements SaveDeckDataAccessInterface,
     }
 
     private Deck parseJSON(JSONObject deckObject) {
-        String name = deckObject.getString("name");
+        try {
+            String name = deckObject.getString("name");
 
-        Deck deck = deckDataAccessObject.getDeckFactory().create(name);
+            Deck deck = deckDataAccessObject.getDeckFactory().create(name);
 
-        JSONArray flashcardArray = deckObject.getJSONArray("flashcards");
-        for (int i = 0; i < flashcardArray.length(); i++) {
-            JSONObject flashcardObject = flashcardArray.getJSONObject(i);
+            JSONArray flashcardArray = deckObject.getJSONArray("flashcards");
+            for (int i = 0; i < flashcardArray.length(); i++) {
+                JSONObject flashcardObject = flashcardArray.getJSONObject(i);
 
-            String question = flashcardObject.getString("question");
-            String answer = flashcardObject.getString("answer");
+                String question = flashcardObject.getString("question");
+                String answer = flashcardObject.getString("answer");
 
-            deck.addFlashcard(new Flashcard(question, answer));
+                deck.addFlashcard(new Flashcard(question, answer));
+            }
+
+            return deck;
         }
-
-        return deck;
+        catch (JSONException ex) {
+            return null;
+        }
     }
 
     @Override
@@ -120,6 +126,9 @@ public class FileDataAccessObject implements SaveDeckDataAccessInterface,
             return null;
         }
     }
+
+    @Override
+    public boolean existsByName(String name) { return this.deckDataAccessObject.existsByName(name);}
 
     public static void deleteDeck(String name) {
         try {
