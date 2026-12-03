@@ -12,6 +12,7 @@ import interface_adapter.import_deck.ImportDeckViewModelListener;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
+import javax.swing.filechooser.FileSystemView;
 import java.awt.*;
 
 /**
@@ -93,8 +94,18 @@ public class ImportView extends JPanel implements GetAllSavedDecksViewModelListe
         JButton importButton = new FormattedButton("Import");
         importButton.setEnabled(false); // Disable button until a file is selected
         importButton.addActionListener(evt ->
-            { importDeckController.execute(fileList.getSelectedValue());
-                if(importDeckViewModel.getState().getSuccess()) getAllDecksController.execute();});
+            importDeckController.execute(fileList.getSelectedValue()));
+
+        // Create import from disk button
+        JButton importFromDiskButton = new FormattedButton("Import from Disk");
+        importFromDiskButton.setEnabled(true); // Enable button by default
+        importFromDiskButton.addActionListener(evt -> {
+            JFileChooser fileChooser = new JFileChooser(FileSystemView.getFileSystemView().getHomeDirectory());
+            int result = fileChooser.showOpenDialog(null);
+            if (result == JFileChooser.APPROVE_OPTION) {
+                importDeckController.executeByPath(fileChooser.getSelectedFile().toPath());
+            }
+        });
 
         // Create refresh button
         JButton refreshButton = new FormattedButton("Refresh");
@@ -104,7 +115,7 @@ public class ImportView extends JPanel implements GetAllSavedDecksViewModelListe
         // Create home button
         JButton homeButton = new FormattedButton("Home");
         homeButton.setEnabled(true); // Enable button by default
-        homeButton.addActionListener(evt -> getAllSavedDecksController.switchToHomescreenView());
+        homeButton.addActionListener(evt -> getAllDecksController.execute());
 
         // Enable import button when a file is selected
         fileList.addListSelectionListener(e -> {
@@ -117,6 +128,8 @@ public class ImportView extends JPanel implements GetAllSavedDecksViewModelListe
         JPanel footerPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
         footerPanel.setBackground(AppTheme.BG_COLOR);
         footerPanel.add(importButton);
+        footerPanel.add(Box.createHorizontalStrut(10));
+        footerPanel.add(importFromDiskButton);
         footerPanel.add(Box.createHorizontalStrut(10));
         footerPanel.add(refreshButton);
         footerPanel.add(Box.createHorizontalStrut(10));

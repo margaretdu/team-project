@@ -17,7 +17,9 @@ public class ImportDeckInteractor implements ImportDeckInputBoundary {
 
     @Override
     public void execute(ImportDeckInputData data) {
-        Deck deck = deckDataAccessObject.get(data.getFile());
+        Deck deck;
+        if (data.getIsName()) { deck = deckDataAccessObject.get(data.getFile());}
+        else { deck = deckDataAccessObject.getByPath(data.getPath());}
         if (deck == null) {
             deckPresenter.prepareFailView("File could not be retrieved or JSON failed to parse");
             return;

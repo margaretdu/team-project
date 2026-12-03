@@ -68,4 +68,9 @@ public class FileDataAccessObject implements SaveDeckDataAccessInterface,
 
     @Override
     public boolean existsByName(String name) { return this.deckDataAccessObject.existsByName(name);}
+
+    @Override
+    public Deck getByPath(Path filePath) {
+        return jsonDataAccessObject.get(filePath);
+    }
 }
