@@ -7,6 +7,7 @@ import interface_adapter.get_all_decks.GetAllDecksViewModel;
 import interface_adapter.delete_deck.DeleteDeckController;
 
 import interface_adapter.get_all_decks.GetAllDecksViewModelListener;
+import interface_adapter.get_all_saved_decks.GetAllSavedDecksController;
 import interface_adapter.get_deck.GetDeckController;
 
 import javax.swing.*;
@@ -31,12 +32,14 @@ public class HomescreenView extends JPanel implements GetAllDecksViewModelListen
     private final JButton viewButton;
     private final JButton studyButton;
     private final JButton createDeckButton;
+    private final JButton importButton;
     private final JButton deleteButton;
 
     // controllers
     private GetDeckController getDeckController = null;
     private GetAllDecksController getAllDecksController = null;
     private CreateDeckController createDeckController = null;
+    private GetAllSavedDecksController getAllSavedDecksController = null;
     private DeleteDeckController deleteDeckController = null;
 
     // Class used for swing JList
@@ -102,6 +105,13 @@ public class HomescreenView extends JPanel implements GetAllDecksViewModelListen
         createDeckButton.addActionListener(evt ->
             createDeckController.switchToCreateDeckView());
 
+        // import button
+        importButton = new FormattedButton("Import");
+        importButton.setEnabled(true); // Enabled by default
+        importButton.addActionListener(evt ->
+            { getAllSavedDecksController.execute(); getAllSavedDecksController.switchToImportView();});
+
+        // enable viewButton and studyButton when a Deck is selected
         // delete deck button and its listener
         deleteButton = new FormattedButton("Delete");
         deleteButton.setEnabled(false);
@@ -243,6 +253,10 @@ public class HomescreenView extends JPanel implements GetAllDecksViewModelListen
 
     public void setCreateDeckController(CreateDeckController createDeckController) {
         this.createDeckController = createDeckController;
+    }
+
+    public void setGetAllSavedDecksController(GetAllSavedDecksController getAllSavedDecksController) {
+        this.getAllSavedDecksController = getAllSavedDecksController;
     }
 
     public void setDeleteDeckController(DeleteDeckController deleteDeckController) {

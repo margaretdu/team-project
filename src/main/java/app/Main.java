@@ -12,11 +12,13 @@ public class Main {
                 .addStudyView()
                 .addCreateDeckView()
                 .addCreateFlashcardView()
+                .addImportView()
                 .addGetAllDecksUseCase()
                 .addGetDeckUseCase()
                 .addCreateDeckUseCase()
                 .addCreateFlashcardUseCase()
                 .addSaveDeckUseCase()
+                .addGetAllSavedDecksUseCase()
                 .addDeleteFlashcardUseCase()
                 .addDeleteDeckUseCase()
                 .build();
