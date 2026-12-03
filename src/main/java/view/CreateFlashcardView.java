@@ -43,7 +43,11 @@ public class CreateFlashcardView extends JPanel implements ActionListener, Creat
         final LabelTextPanel answerText = new LabelTextPanel(
                 answerStuff, answerInputField);
 
+        questionText.setOpaque(false);
+        answerText.setOpaque(false);
+
         final JPanel buttons = new JPanel();
+        buttons.setOpaque(false);
         JButton createFlashcard = new FormattedButton("Create");
         buttons.add(createFlashcard);
         JButton cancel = new FormattedButton("Cancel");
@@ -80,6 +84,7 @@ public class CreateFlashcardView extends JPanel implements ActionListener, Creat
         addAnswerListener();
 
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+        this.setBackground(AppTheme.BG_COLOR);
 
         this.add(title);
         this.add(Box.createVerticalStrut(30));
