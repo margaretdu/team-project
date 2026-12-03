@@ -99,9 +99,8 @@ public class HomescreenView extends JPanel implements GetAllDecksViewModelListen
         // create deck button
         createDeckButton = new FormattedButton("Create Deck");
         createDeckButton.setEnabled(true); // Enabled by default
-        createDeckButton.addActionListener(evt -> {
-            createDeckController.switchToCreateDeckView();
-        });
+        createDeckButton.addActionListener(evt ->
+            createDeckController.switchToCreateDeckView());
 
         // delete deck button and its listener
         deleteButton = new FormattedButton("Delete");
@@ -138,7 +137,6 @@ public class HomescreenView extends JPanel implements GetAllDecksViewModelListen
         });
 
         // footer panel
-//        JPanel footerPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
         JPanel footerPanel = new JPanel();
         footerPanel.setLayout(new BoxLayout(footerPanel, BoxLayout.LINE_AXIS));
         footerPanel.setBackground(AppTheme.BG_COLOR);
