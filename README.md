@@ -1,5 +1,14 @@
 # StudyWizard
 
+| Homescreen | Deck View |
+| ------------- | ------------- |
+| ![homescreen view](images/homescreenView.png)  | ![deck view](images/deckView.png) |
+
+| Study View  | Flipped Flashcard |
+| ------------- | ------------- |
+|![study view](images/studyView.png) | ![study view flipped flashcard](images/studyViewFlipped.png)|
+
+
 ## Table of Contents
 
 - [Team Information](#team-information)
