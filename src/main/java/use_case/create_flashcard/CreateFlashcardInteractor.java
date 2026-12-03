@@ -6,7 +6,7 @@ import entity.FlashcardFactory;
 /**
  * The Create Flashcard Interactor.
  */
-public class CreateFlashcardInteractor implements CreateFlashcardInputBoundary{
+public class CreateFlashcardInteractor implements CreateFlashcardInputBoundary {
     private final CreateFlashcardFlashcardDataAccessInterface flashcardDataAccessObject;
     private final CreateFlashcardOutputBoundary flashcardPresenter;
     private FlashcardFactory flashcardFactory;
@@ -22,18 +22,18 @@ public class CreateFlashcardInteractor implements CreateFlashcardInputBoundary{
     @Override
     public void execute(CreateFlashcardInputData createFlashcardInputData) {
         if (flashcardDataAccessObject.existsByQuestion(createFlashcardInputData.getDeckName(),
-                createFlashcardInputData.getQuestion())) {
+                createFlashcardInputData.getQuestion()))
+        {
             flashcardPresenter.prepareFailView("Flashcard with this question already exists.");
-        }
-        else if (createFlashcardInputData.getQuestion() == null ||
+        } else if (createFlashcardInputData.getQuestion() == null
+                ||
                 createFlashcardInputData.getQuestion().trim().isEmpty()) {
             flashcardPresenter.prepareFailView("Question cannot be empty");
-        }
-        else if (createFlashcardInputData.getAnswer() == null ||
+        } else if (createFlashcardInputData.getAnswer() == null
+                ||
                 createFlashcardInputData.getAnswer().trim().isEmpty()) {
             flashcardPresenter.prepareFailView("Answer cannot be empty");
-        }
-        else {
+        } else {
             Flashcard flashcard = flashcardFactory.create(createFlashcardInputData.getQuestion(),
                                                           createFlashcardInputData.getAnswer());
             flashcardDataAccessObject.save(createFlashcardInputData.getDeckName(), flashcard);

@@ -8,8 +8,6 @@ public class CreateDeckViewModel {
     public static final String TITLE_LABEL = "Create Deck";
     public static final String NAME_LABEL = "Deck Name";
 
-    public static final String TO_HOMESCREEN_BUTTON_LABEL = "Go to Homescreen";
-
     private final List<CreateDeckViewModelListener> listeners = new ArrayList<>();
 
     public static final String VIEW_NAME = "create deck";
@@ -22,8 +20,8 @@ public class CreateDeckViewModel {
 
     public void addListener(CreateDeckViewModelListener listener) { listeners.add(listener); }
 
-    public void notifyStateChanged(){
-        for (CreateDeckViewModelListener listener : listeners){
+    public void notifyStateChanged() {
+        for (CreateDeckViewModelListener listener : listeners) {
             listener.stateChanged();
         }
     }

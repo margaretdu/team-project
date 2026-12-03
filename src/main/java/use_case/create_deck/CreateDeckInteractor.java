@@ -23,7 +23,8 @@ public class CreateDeckInteractor implements CreateDeckInputBoundary {
 
     @Override
     public void execute(CreateDeckInputData createDeckInputData) {
-        if (createDeckInputData.getName() == null ||
+        if (createDeckInputData.getName() == null
+                ||
                 createDeckInputData.getName().trim().isEmpty()) {
             deckPresenter.prepareFailView("Name cannot be empty");
         } else if (deckDataAccessObject.existsByName(createDeckInputData.getName())) {
