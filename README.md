@@ -270,6 +270,140 @@ Define word (Dictionary API)
 
 ---
 ## Design Diagrams
+General Project Diagram
+```mermaid
+---
+config:
+    class:
+        hideEmptyMembersBox: true
+    themeCSS: |
+        /* Target the namespace box regardless of Mermaid version */
+        [id*="FrameworksAndDrivers"] rect {
+          fill: #e8f1fa !important;
+          stroke: #5c8ec4 !important;
+          stroke-width: 2px !important;
+        }
+        /* Target the namespace title text */
+        [id*="FrameworksAndDrivers"] text,
+        [id*="FrameworksAndDrivers"] .nodeLabel,
+        [id*="FrameworksAndDrivers"] p {
+          fill: #e8f1fa !important;
+          color: #5c8ec4 !important;
+        }
+        
+        [id*="InterfaceAdapters"] rect {
+          fill: #e6f5ec !important;
+          stroke: #56a375 !important;
+          stroke-width: 2px !important;
+        }
+        [id*="InterfaceAdapters"] text,
+        [id*="InterfaceAdapters"] .nodeLabel,
+        [id*="InterfaceAdapters"] p {
+          fill: #e6f5ec !important;
+          color: #56a375 !important;
+        }
+        
+        [id*="ApplicationBusinessRules"] rect {
+          fill: #fce8e8 !important;
+          stroke: #cc5c5c !important;
+          stroke-width: 2px !important;
+        }
+        [id*="ApplicationBusinessRules"] text,
+        [id*="ApplicationBusinessRules"] .nodeLabel,
+        [id*="ApplicationBusinessRules"] p {
+          fill: #fce8e8 !important;
+          color: #cc5c5c !important;
+        }
+        
+        g.node path,
+        g.node rect,
+        g.node polygon,
+        .node .label-container,
+        g.classGroup rect,
+        g.classGroup path {
+          fill: #ffffff !important;
+          stroke: #334155 !important;
+          stroke-width: 1.5px !important;
+        }
+    
+        /* 3. Class text color */
+        g.node .nodeLabel,
+        g.node p,
+        g.classGroup text {
+          fill: #0f172a !important;
+          color: #0f172a !important;
+        }
+---
+
+classDiagram
+    direction LR
+    namespace InterfaceAdapters {
+        class ViewModel["View Model"]
+        class Controller
+        class Presenter
+    }
+
+    namespace FrameworksAndDrivers1 {
+        class View
+    }
+    
+    namespace ApplicationBusinessRules {
+        class InputData
+        class InputBoundary
+        class OutputBoundary
+        class OutputData
+        class UseCaseInteractor
+        class DataAccessInterface
+    }
+
+    namespace Entities {
+        class Deck
+        class Flashcard
+    }
+
+    namespace FrameworksAndDrivers2 {
+        class DeckAccessObject["Deck Access Object"]
+        class FileDataAccessObject["File Data Access Object"]
+        class LocalStorage
+    }
+
+
+
+    %% arrows
+    View --> ViewModel
+    View --> Controller
+    
+    DataAccessInterface <|-- DeckAccessObject
+    LocalStorage <-- DeckAccessObject
+    DeckAccessObject --> Deck
+    DeckAccessObject --> Flashcard
+    
+    DataAccessInterface <|-- FileDataAccessObject
+    LocalStorage <-- FileDataAccessObject
+    FileDataAccessObject --> Deck
+    FileDataAccessObject --> Flashcard
+    
+    FileDataAccessObject --> DeckAccessObject
+
+    ViewModel <-- Presenter
+    Presenter --> OutputBoundary
+    Presenter --> OutputData
+    
+    InputData <-- Controller
+    InputBoundary <-- Controller
+
+    InputData <-- UseCaseInteractor
+    InputBoundary <|-- UseCaseInteractor
+    
+    OutputBoundary <-- UseCaseInteractor
+    OutputData <-- UseCaseInteractor
+    
+    DataAccessInterface <-- UseCaseInteractor
+    
+    Deck <-- UseCaseInteractor
+    Flashcard <-- UseCaseInteractor
+```
+
 ### UML Class Diagrams
 
 
