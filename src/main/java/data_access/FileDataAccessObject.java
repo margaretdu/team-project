@@ -20,14 +20,13 @@ public class FileDataAccessObject implements SaveDeckDataAccessInterface,
                                              ImportDeckDataAccessInterface {
 
     private final DeckDataAccessObject deckDataAccessObject;
-    private final Path directory;
+    static final Path DIRECTORY = Path.of("saved_decks");
 
     public FileDataAccessObject(DeckDataAccessObject deckDataAccessObject) {
         this.deckDataAccessObject = deckDataAccessObject;
-        this.directory = Path.of("saved_decks");
     }
 
-    private JSONObject convertJSON(Deck deck) {
+    private static JSONObject convertJSON(Deck deck) {
         List<Flashcard> flashcards = deck.getFlashcards();
 
         JSONArray flashcardArray = new JSONArray();
@@ -48,7 +47,7 @@ public class FileDataAccessObject implements SaveDeckDataAccessInterface,
         return deckObject;
     }
 
-    private Deck parseJSON(JSONObject deckObject) {
+    private static Deck parseJSON(JSONObject deckObject) {
         String name = deckObject.getString("name");
 
         Deck deck = new Deck(name);
@@ -66,13 +65,16 @@ public class FileDataAccessObject implements SaveDeckDataAccessInterface,
         return deck;
     }
 
-    @Override
-    public void save(Deck deck, String filename) {
+    /**
+     * Saves the deck.
+     * @param deck the deck to save
+     * @param filename the name of the file the deck will be saved in
+     */
+    public static void save(Deck deck, String filename) {
         JSONObject deckObject = convertJSON(deck);
         try {
-            Files.writeString(directory.resolve(filename), deckObject.toString());
-        }
-        catch (IOException ex) {
+            Files.writeString(DIRECTORY.resolve(filename), deckObject.toString(2));
+        } catch (IOException ex) {
             throw new RuntimeException(ex);
         }
     }
@@ -82,13 +84,16 @@ public class FileDataAccessObject implements SaveDeckDataAccessInterface,
         return deckDataAccessObject.getDeck(name);
     }
 
-    @Override
-    public Deck get(String filename) {
+    /**
+     * Returns the deck saved in the file with the given filename
+     * @param filename the filename of the file that the deck is saved in
+     * @return the deck saved in the file with the given filename, or null if such a file does not exist.
+     */
+    public static Deck get(String filename) {
         try {
-            JSONObject deckObject = new JSONObject(Files.readString(directory.resolve(filename)));
+            JSONObject deckObject = new JSONObject(Files.readString(DIRECTORY.resolve(filename)));
             return parseJSON(deckObject);
-        }
-        catch (IOException ex) {
+        } catch (IOException ex) {
             return null;
         }
     }
@@ -96,5 +101,13 @@ public class FileDataAccessObject implements SaveDeckDataAccessInterface,
     @Override
     public void addDeck(Deck deck) {
         deckDataAccessObject.save(deck);
+    }
+
+    public static void deleteDeck(String name) {
+        try {
+            Files.deleteIfExists(DIRECTORY.resolve(name + ".json"));
+        } catch (IOException ex) {
+            throw new RuntimeException(ex);
+        }
     }
 }
