@@ -15,11 +15,11 @@ public class CreateFlashcardInputData {
         this.deckName = deckName;
     }
 
-    String getQuestion(){
+    String getQuestion() {
         return question;
     }
 
-    String getAnswer(){
+    String getAnswer() {
         return answer;
     }
 

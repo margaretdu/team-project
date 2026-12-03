@@ -2,7 +2,6 @@ package data_access;
 
 import entity.Deck;
 import entity.Flashcard;
-import org.json.JSONException;
 import use_case.import_deck.ImportDeckDataAccessInterface;
 import use_case.save_deck.SaveDeckDataAccessInterface;
 

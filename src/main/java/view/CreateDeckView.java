@@ -87,10 +87,10 @@ public class CreateDeckView extends JPanel implements ActionListener, CreateDeck
         this.add(buttons);
     }
 
-    private void addNameListener(){
+    private void addNameListener() {
         nameInputField.getDocument().addDocumentListener(new DocumentListener() {
 
-            private void documentListenerHelper(){
+            private void documentListenerHelper() {
                 final CreateDeckState createDeckState = createDeckViewModel.getState();
                 createDeckState.setName(nameInputField.getText());
                 createDeckViewModel.setState(createDeckState);
@@ -114,7 +114,7 @@ public class CreateDeckView extends JPanel implements ActionListener, CreateDeck
     }
 
     @Override
-    public void actionPerformed(ActionEvent e) { JOptionPane.showMessageDialog(this, "Cancel not implemented yet");}
+    public void actionPerformed(ActionEvent e) { JOptionPane.showMessageDialog(this, "Cancel not implemented yet"); }
 
     @Override
     public void stateChanged() {

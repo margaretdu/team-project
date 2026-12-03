@@ -7,7 +7,6 @@ import interface_adapter.create_flashcard.CreateFlashcardViewModelListener;
 import interface_adapter.get_deck.GetDeckController;
 
 import javax.swing.*;
-import javax.swing.*;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import java.awt.*;
@@ -93,10 +92,10 @@ public class CreateFlashcardView extends JPanel implements ActionListener, Creat
         this.add(buttons);
     }
 
-    private void addQuestionListener(){
+    private void addQuestionListener() {
         questionInputField.getDocument().addDocumentListener(new DocumentListener() {
 
-            private void documentListenerHelper(){
+            private void documentListenerHelper() {
                 final CreateFlashcardState createFlashcardState = createFlashcardViewModel.getState();
                 createFlashcardState.setQuestion(questionInputField.getText());
                 createFlashcardViewModel.setState(createFlashcardState);
@@ -121,7 +120,7 @@ public class CreateFlashcardView extends JPanel implements ActionListener, Creat
 
     private void addAnswerListener() {
         answerInputField.getDocument().addDocumentListener(new DocumentListener() {
-            private void documentListenerHelper(){
+            private void documentListenerHelper() {
                 final CreateFlashcardState createFlashcardState = createFlashcardViewModel.getState();
                 createFlashcardState.setAnswer(answerInputField.getText());
                 createFlashcardViewModel.setState(createFlashcardState);
