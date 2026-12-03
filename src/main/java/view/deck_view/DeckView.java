@@ -75,7 +75,7 @@ public class DeckView extends JPanel implements GetDeckViewModelListener, SaveDe
         JButton add = new FormattedButton("Add");
         add.addActionListener(evt -> createFlashcardController.switchToCreateFlashcardView(deckName.getText()));
 
-        JButton save = new FormattedButton("Save");
+        JButton save = new FormattedButton("Export");
         save.addActionListener(evt -> saveDeckController.execute(deckName.getText()));
 
         delete.setEnabled(false);

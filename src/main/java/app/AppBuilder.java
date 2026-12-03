@@ -111,7 +111,8 @@ public class AppBuilder {
 
     public AppBuilder addHomescreenView() {
         getAllDecksViewModel = new GetAllDecksViewModel();
-        homescreenView = new HomescreenView(getAllDecksViewModel);
+        saveDeckViewModel = new SaveDeckViewModel();
+        homescreenView = new HomescreenView(getAllDecksViewModel, saveDeckViewModel);
         cardPanel.add(homescreenView, GetAllDecksViewModel.VIEW_NAME);
         return this;
     }
@@ -215,6 +216,7 @@ public class AppBuilder {
 
         SaveDeckController controller = new SaveDeckController(saveDeckInteractor);
         deckView.setSaveDeckController(controller);
+        homescreenView.setSaveDeckController(controller);
         return this;
     }
 

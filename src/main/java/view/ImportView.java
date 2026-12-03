@@ -96,6 +96,11 @@ public class ImportView extends JPanel implements GetAllSavedDecksViewModelListe
             { importDeckController.execute(fileList.getSelectedValue());
                 if(importDeckViewModel.getState().getSuccess()) getAllDecksController.execute();});
 
+        // Create refresh button
+        JButton refreshButton = new FormattedButton("Refresh");
+        refreshButton.setEnabled(true); // Enable button by default
+        refreshButton.addActionListener(evt -> getAllSavedDecksController.execute());
+
         // Create home button
         JButton homeButton = new FormattedButton("Home");
         homeButton.setEnabled(true); // Enable button by default
@@ -112,6 +117,8 @@ public class ImportView extends JPanel implements GetAllSavedDecksViewModelListe
         JPanel footerPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
         footerPanel.setBackground(AppTheme.BG_COLOR);
         footerPanel.add(importButton);
+        footerPanel.add(Box.createHorizontalStrut(10));
+        footerPanel.add(refreshButton);
         footerPanel.add(Box.createHorizontalStrut(10));
         footerPanel.add(homeButton);
 

@@ -126,12 +126,12 @@ public class DeckDataAccessObject implements CreateDeckDataAccessInterface,
         if (deck != null) {
             deck.removeFlashcard(question);
         }
-        FileDataAccessObject.save(deck, deck.getName() + FILE_EXTENSION);
+        jsonDataAccessObject.save(deck, deck.getName() + FILE_EXTENSION, directory);
     }
 
     @Override
     public void deleteDeck(String name) {
         decks.removeIf(deck -> deck.getName().equals(name));
-        FileDataAccessObject.deleteDeck(name);
+        jsonDataAccessObject.deleteDeck(name, directory);
     }
 }

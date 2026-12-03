@@ -22,16 +22,18 @@ public class FileDataAccessObject implements SaveDeckDataAccessInterface,
     private final DeckDataAccessObject deckDataAccessObject;
     private final JSONDataAccessObject jsonDataAccessObject;
     private final Path directory;
+    private final String FILE_EXTENSION;
 
     public FileDataAccessObject(DeckDataAccessObject deckDataAccessObject) {
         this.deckDataAccessObject = deckDataAccessObject;
         this.jsonDataAccessObject = new JSONDataAccessObject(deckDataAccessObject.getDeckFactory());
         this.directory = Path.of("import_export_decks");
+        this.FILE_EXTENSION = ".json";
     }
 
     @Override
     public boolean save(Deck deck, String filename) {
-        return jsonDataAccessObject.save(deck, filename, directory);
+        return jsonDataAccessObject.save(deck, filename + FILE_EXTENSION, directory);
     }
 
     @Override
@@ -66,12 +68,4 @@ public class FileDataAccessObject implements SaveDeckDataAccessInterface,
 
     @Override
     public boolean existsByName(String name) { return this.deckDataAccessObject.existsByName(name);}
-
-    public static void deleteDeck(String name) {
-        try {
-            Files.deleteIfExists(DIRECTORY.resolve(name + ".json"));
-        } catch (IOException ex) {
-            throw new RuntimeException(ex);
-        }
-    }
 }

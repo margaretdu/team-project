@@ -87,4 +87,12 @@ public class JSONDataAccessObject {
             return null;
         }
     }
+
+    public void deleteDeck(String name, Path directory) {
+        try {
+            Files.deleteIfExists(directory.resolve(name + ".json"));
+        } catch (IOException ex) {
+            throw new RuntimeException(ex);
+        }
+    }
 }
