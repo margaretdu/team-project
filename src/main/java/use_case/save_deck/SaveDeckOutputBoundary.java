@@ -7,6 +7,7 @@ public interface SaveDeckOutputBoundary {
 
     /**
      * Prepares the success view for the Save Deck Use Case.
+     * @param successString the message to be displayed upon success
      */
     void prepareSuccessView(String successString);
 

@@ -21,6 +21,9 @@ import interface_adapter.get_deck.GetDeckController;
 import interface_adapter.get_deck.GetDeckPresenter;
 import interface_adapter.get_deck.deck_view.GetDeckViewModel;
 import interface_adapter.get_deck.study_view.StudyViewModel;
+import interface_adapter.import_deck.ImportDeckController;
+import interface_adapter.import_deck.ImportDeckPresenter;
+import interface_adapter.import_deck.ImportDeckViewModel;
 import interface_adapter.save_deck.SaveDeckController;
 import interface_adapter.save_deck.SaveDeckPresenter;
 import interface_adapter.save_deck.SaveDeckViewModel;
@@ -39,6 +42,9 @@ import use_case.get_all_saved_decks.GetAllSavedDecksOutputBoundary;
 import use_case.get_deck.GetDeckInputBoundary;
 import use_case.get_deck.GetDeckInteractor;
 import use_case.get_deck.GetDeckOutputBoundary;
+import use_case.import_deck.ImportDeckInputBoundary;
+import use_case.import_deck.ImportDeckInteractor;
+import use_case.import_deck.ImportDeckOutputBoundary;
 import use_case.save_deck.SaveDeckInputBoundary;
 import use_case.save_deck.SaveDeckInteractor;
 import use_case.save_deck.SaveDeckOutputBoundary;
@@ -83,6 +89,7 @@ public class AppBuilder {
 
     private ImportView importView;
     private GetAllSavedDecksViewModel getAllSavedDecksViewModel;
+    private ImportDeckViewModel importDeckViewModel;
 
     public AppBuilder() {
         cardPanel.setLayout(cardLayout);
@@ -126,7 +133,8 @@ public class AppBuilder {
 
     public AppBuilder addImportView() {
         getAllSavedDecksViewModel = new GetAllSavedDecksViewModel();
-        importView = new ImportView(getAllSavedDecksViewModel);
+        importDeckViewModel = new ImportDeckViewModel();
+        importView = new ImportView(getAllSavedDecksViewModel, importDeckViewModel);
         cardPanel.add(importView, GetAllSavedDecksViewModel.VIEW_NAME);
         return this;
     }
@@ -142,6 +150,7 @@ public class AppBuilder {
         deckView.setGetAllDecksController(controller);
         studyView.setGetAllDecksController(controller);
         createDeckView.setGetAllDecksController(controller);
+        importView.setGetAllDecksController(controller);
         return this;
     }
 
@@ -204,6 +213,16 @@ public class AppBuilder {
         GetAllSavedDecksController controller = new GetAllSavedDecksController(getAllSavedDecksInteractor);
         importView.setGetAllSavedDecksController(controller);
         homescreenView.setGetAllSavedDecksController(controller);
+        return this;
+    }
+
+    public AppBuilder addImportDeckUseCase() {
+        final ImportDeckOutputBoundary importDeckOutputBoundary = new ImportDeckPresenter(importDeckViewModel);
+        final ImportDeckInputBoundary importDeckInteractor = new ImportDeckInteractor(fileDataAccessObject,
+                importDeckOutputBoundary);
+
+        ImportDeckController controller = new ImportDeckController(importDeckInteractor);
+        importView.setImportDeckController(controller);
         return this;
     }
 

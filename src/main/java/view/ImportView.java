@@ -1,9 +1,14 @@
 package view;
 
+import interface_adapter.get_all_decks.GetAllDecksController;
 import interface_adapter.get_all_saved_decks.GetAllSavedDecksController;
 import interface_adapter.get_all_saved_decks.GetAllSavedDecksState;
 import interface_adapter.get_all_saved_decks.GetAllSavedDecksViewModel;
 import interface_adapter.get_all_saved_decks.GetAllSavedDecksViewModelListener;
+import interface_adapter.import_deck.ImportDeckController;
+import interface_adapter.import_deck.ImportDeckState;
+import interface_adapter.import_deck.ImportDeckViewModel;
+import interface_adapter.import_deck.ImportDeckViewModelListener;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -12,9 +17,11 @@ import java.awt.*;
 /**
  * The View for when the user is importing decks from file.
  */
-public class ImportView extends JPanel implements GetAllSavedDecksViewModelListener {
+public class ImportView extends JPanel implements GetAllSavedDecksViewModelListener,
+                                                  ImportDeckViewModelListener {
 
     private final GetAllSavedDecksViewModel getAllSavedDecksViewModel;
+    private final ImportDeckViewModel importDeckViewModel;
 
     private final DefaultListModel<String> fileListModel = new DefaultListModel<>();
     private final JLabel getAllSavedDecksErrorField = new JLabel();
@@ -24,10 +31,16 @@ public class ImportView extends JPanel implements GetAllSavedDecksViewModelListe
     private JList<String> fileList;
 
     private GetAllSavedDecksController getAllSavedDecksController;
+    private ImportDeckController importDeckController;
+    private GetAllDecksController getAllDecksController;
 
-    public ImportView(GetAllSavedDecksViewModel getAllSavedDecksViewModel) {
+    public ImportView(GetAllSavedDecksViewModel getAllSavedDecksViewModel,
+                      ImportDeckViewModel importDeckViewModel) {
         this.getAllSavedDecksViewModel = getAllSavedDecksViewModel;
         this.getAllSavedDecksViewModel.addListener(this);
+
+        this.importDeckViewModel = importDeckViewModel;
+        this.importDeckViewModel.addListener(this);
 
         createImportView();
     }
@@ -79,8 +92,9 @@ public class ImportView extends JPanel implements GetAllSavedDecksViewModelListe
         // Create import button
         JButton importButton = new FormattedButton("Import");
         importButton.setEnabled(false); // Disable button until a file is selected
-        /*importButton.addActionListener(evt ->
-                importDeckController.execute(fileList.getSelectedValue().getName));*/
+        importButton.addActionListener(evt ->
+            { importDeckController.execute(fileList.getSelectedValue());
+                if(importDeckViewModel.getState().getSuccess()) getAllDecksController.execute();});
 
         // Create home button
         JButton homeButton = new FormattedButton("Home");
@@ -159,7 +173,27 @@ public class ImportView extends JPanel implements GetAllSavedDecksViewModelListe
         }
     }
 
+    @Override
+    public void importUpdate() {
+        ImportDeckState state = importDeckViewModel.getState();
+
+        if (state.getSuccess()) {
+            JOptionPane.showMessageDialog(this, state.getSuccessString());
+        }
+        else {
+            JOptionPane.showMessageDialog(this, state.getErrorMessage());
+        }
+    }
+
     public void setGetAllSavedDecksController(GetAllSavedDecksController getAllSavedDecksController) {
         this.getAllSavedDecksController = getAllSavedDecksController;
+    }
+
+    public void setImportDeckController(ImportDeckController importDeckController) {
+        this.importDeckController = importDeckController;
+    }
+
+    public void setGetAllDecksController(GetAllDecksController getAllDecksController) {
+        this.getAllDecksController = getAllDecksController;
     }
 }
