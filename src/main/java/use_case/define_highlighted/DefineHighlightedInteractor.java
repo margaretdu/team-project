@@ -23,13 +23,11 @@ public class DefineHighlightedInteractor implements DefineHighlightedInputBounda
 
         try {
             String definition = interactor.GetDefinition();
-            if (definition != null && !definition.isEmpty()) {
-                DefineHighlightedOutputData outputData = new DefineHighlightedOutputData(word, definition);
-                // puts word + definition into an outputdata object
-                defineHighlightedPresenter.prepareSuccessView(outputData);
-            } else {
-                defineHighlightedPresenter.prepareFailView("Word not found.");
-            }
+            DefineHighlightedOutputData outputData = new DefineHighlightedOutputData(word, definition);
+
+            // puts word + definition into an outputdata object
+            defineHighlightedPresenter.prepareSuccessView(outputData);
+
         } catch (Exception e) {
             defineHighlightedPresenter.prepareFailView(e.getMessage());
         }
