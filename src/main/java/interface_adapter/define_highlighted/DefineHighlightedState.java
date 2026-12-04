@@ -16,7 +16,7 @@ public class DefineHighlightedState {
 
     public void setDefinition(String definition) {this.definition = definition;}
 
-    public void setErrorMessage(String wordError) { this.errorMessage = errorMessage; }
+    public void setErrorMessage(String errorMessage) { this.errorMessage = errorMessage; }
 
     @Override
     public String toString() {

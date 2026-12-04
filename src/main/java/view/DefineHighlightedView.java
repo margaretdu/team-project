@@ -51,11 +51,18 @@ public class DefineHighlightedView extends JPanel implements ActionListener, Def
     }
 
     private void fillLabelText(DefineHighlightedState state) {
-        String word = state.getWord();
-        String definition = state.getDefinition();
 
-        this.title_label.setText("Definition of " + word + ":");
-        this.definition.setText(definition);
+        if (state.getError() == null || state.getError().isEmpty()) {
+            String word = state.getWord();
+            String definition = state.getDefinition();
+
+            this.title_label.setText("Definition of " + word + ":");
+            this.definition.setText(definition);
+
+        } else {
+            this.title_label.setText("Error defining word");
+            this.definition.setText("There was an error in defining this word: " + state.getError());
+        }
     }
 
     private void renderLabels() {

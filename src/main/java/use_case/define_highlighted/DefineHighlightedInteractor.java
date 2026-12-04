@@ -16,16 +16,23 @@ public class DefineHighlightedInteractor implements DefineHighlightedInputBounda
     @Override
     public void execute(DefineHighlightedInputData inputData) {
         // gets the word to be defined
-        final String word = inputData.getWord();
+        final String word = inputData.getWord().replaceAll("^[^a-zA-Z0-9-]+|[^a-zA-Z0-9-]+$", "");
 
         // defines the word
         DictionaryInteractor interactor = new DictionaryInteractor(word);
-        final String definition = interactor.GetDefinition();
 
-        // puts word + definition into an outputdata object
-        DefineHighlightedOutputData outputData = new DefineHighlightedOutputData(word, definition);
-
-        defineHighlightedPresenter.prepareSuccessView(outputData);
+        try {
+            String definition = interactor.GetDefinition();
+            if (definition != null && !definition.isEmpty()) {
+                DefineHighlightedOutputData outputData = new DefineHighlightedOutputData(word, definition);
+                // puts word + definition into an outputdata object
+                defineHighlightedPresenter.prepareSuccessView(outputData);
+            } else {
+                defineHighlightedPresenter.prepareFailView("Word not found.");
+            }
+        } catch (Exception e) {
+            defineHighlightedPresenter.prepareFailView("Word not found: \"" + word + "\"");
+        }
 
     }
 }

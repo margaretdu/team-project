@@ -21,8 +21,8 @@ public class DictionaryInteractor {
     private static final String EXAMPLE = "example";
 
     // status codes
-    private static final String SUCCESS = "200";
-    private static final String NOT_FOUND = "404";
+    private static final int SUCCESS = 200;
+    private static final int NOT_FOUND = 404;
 
     private final String word;
 
@@ -48,10 +48,14 @@ public class DictionaryInteractor {
 
         try (Response response = client.newCall(request).execute();){
             // Getting the response (JSONArray)
-
+            if (response.code() == NOT_FOUND) {
+                throw new IllegalAccessException("No dictionary entry found for " + word + ".");
+            } else if (response.code() != SUCCESS) {
+                throw new IOException("Dictionary service returned HTTP " + response.code() + ".");
+            }
             return new JSONArray(response.body().string()).getJSONObject(0);
 
-        } catch (IOException e) {
+        } catch (Exception e) {
             throw new RuntimeException(e);
         }
 
