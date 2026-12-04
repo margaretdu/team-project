@@ -5,6 +5,9 @@ import data_access.FileDataAccessObject;
 import entity.DeckFactory;
 import entity.FlashcardFactory;
 import interface_adapter.ViewManagerModel;
+import interface_adapter.define_highlighted.DefineHighlightedController;
+import interface_adapter.define_highlighted.DefineHighlightedPresenter;
+import interface_adapter.define_highlighted.DefineHighlightedViewModel;
 import interface_adapter.create_deck.CreateDeckController;
 import interface_adapter.create_deck.CreateDeckPresenter;
 import interface_adapter.create_deck.CreateDeckViewModel;
@@ -33,6 +36,9 @@ import use_case.create_deck.CreateDeckOutputBoundary;
 import use_case.create_flashcard.CreateFlashcardInputBoundary;
 import use_case.create_flashcard.CreateFlashcardInteractor;
 import use_case.create_flashcard.CreateFlashcardOutputBoundary;
+import use_case.define_highlighted.DefineHighlightedInputBoundary;
+import use_case.define_highlighted.DefineHighlightedInteractor;
+import use_case.define_highlighted.DefineHighlightedOutputBoundary;
 import use_case.get_all_decks.GetAllDecksInputBoundary;
 import use_case.get_all_decks.GetAllDecksInteractor;
 import use_case.get_all_decks.GetAllDecksOutputBoundary;
@@ -91,6 +97,9 @@ public class AppBuilder {
     private StudyView studyView;
     private StudyViewModel studyViewModel;
 
+    private DefineHighlightedView defineHighlightedView;
+    private DefineHighlightedViewModel defineHighlightedViewModel;
+
     private CreateFlashcardView createFlashcardView;
     private CreateFlashcardViewModel createFlashcardViewModel;
 
@@ -127,6 +136,12 @@ public class AppBuilder {
         studyViewModel = new StudyViewModel();
         studyView = new StudyView(studyViewModel);
         cardPanel.add(studyView, StudyViewModel.VIEW_NAME);
+        return this;
+    }
+
+    public AppBuilder addDefineHighlightedView() {
+        defineHighlightedViewModel = new DefineHighlightedViewModel();
+        defineHighlightedView = new DefineHighlightedView(defineHighlightedViewModel);
         return this;
     }
 
@@ -249,6 +264,19 @@ public class AppBuilder {
         return this;
     }
 
+    public AppBuilder addDefineHighlightedUseCase() {
+        final DefineHighlightedOutputBoundary defineHighlightedPresenter = new DefineHighlightedPresenter(
+                defineHighlightedViewModel);
+
+        final DefineHighlightedInputBoundary defineHighlightedInteractor = new DefineHighlightedInteractor(
+                defineHighlightedPresenter);
+
+        DefineHighlightedController controller = new DefineHighlightedController(defineHighlightedInteractor);
+        deckView.setDefineHighlightedController(controller);
+        defineHighlightedView.setDefineHighlightedController(controller);
+        return this;
+    }
+
     public AppBuilder addDeleteFlashcardUseCase() {
         deleteFlashcardViewModel = new DeleteFlashcardViewModel();
 
@@ -318,6 +346,7 @@ public class AppBuilder {
 
     public JFrame build() {
         final JFrame application = new JFrame("StudyWizard");
+
         application.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
 
         application.setLayout(new BoxLayout(application.getContentPane(), BoxLayout.X_AXIS));
@@ -338,6 +367,6 @@ public class AppBuilder {
     public void setGUI() {
         try {
             UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-        } catch (Exception ignored) { /* if not supported then ignore */ }
+        } catch (Exception ignored) { /* if not supported then ignore */}
     }
 }

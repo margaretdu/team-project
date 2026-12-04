@@ -1,5 +1,6 @@
 package view.deck_view;
 
+import interface_adapter.define_highlighted.DefineHighlightedController;
 import interface_adapter.create_flashcard.CreateFlashcardController;
 import interface_adapter.get_all_decks.GetAllDecksController;
 import interface_adapter.get_deck.GetDeckController;
@@ -12,6 +13,7 @@ import interface_adapter.save_deck.SaveDeckViewModel;
 import interface_adapter.save_deck.SaveDeckViewModelListener;
 import interface_adapter.delete_flashcard.DeleteFlashcardController;
 import view.AppTheme;
+import view.DefineHighlightedView;
 import view.FormattedButton;
 
 import javax.swing.*;
@@ -45,6 +47,8 @@ public class DeckView extends JPanel implements GetDeckViewModelListener, SaveDe
     private CreateFlashcardController createFlashcardController = null;
     private SaveDeckController saveDeckController = null;
     private DeleteFlashcardController deleteFlashcardController = null;
+
+    private DefineHighlightedController defineHighlightedController = null;
 
     public DeckView(GetDeckViewModel getDeckViewModel) {
         this.getDeckViewModel = getDeckViewModel;
@@ -291,6 +295,10 @@ public class DeckView extends JPanel implements GetDeckViewModelListener, SaveDe
         this.deleteFlashcardController = deleteFlashcardController;
     }
 
+    public void setDefineHighlightedController(DefineHighlightedController defineHighlightedController) {
+        this.defineHighlightedController = defineHighlightedController;
+    }
+
     public void addSaveDeckViewModel(SaveDeckViewModel saveDeckViewModel) {
         this.saveDeckViewModel = saveDeckViewModel;
         this.saveDeckViewModel.addListener(this);
@@ -306,8 +314,8 @@ public class DeckView extends JPanel implements GetDeckViewModelListener, SaveDe
         defineWordItem.setOpaque(true);
 
         defineWordItem.addActionListener(event -> {
-            // TODO: call controller here to execute API use case
-            System.out.println("Dictionary API for " + word);
+            // call controller here to execute API use case
+            this.defineHighlightedController.execute(word);
         });
 
         popupMenu.add(defineWordItem);
