@@ -26,6 +26,10 @@ public class ImportDeckController {
         importDeckInteractor.execute(importDeckInputData);
     }
 
+    /**
+     * Executes the Import Deck By Path Use Case.
+     * @param filePath the path to the file representing the deck being imported.
+     */
     public void executeByPath(Path filePath) {
         final ImportDeckInputData importDeckInputData = new ImportDeckInputData(filePath);
 

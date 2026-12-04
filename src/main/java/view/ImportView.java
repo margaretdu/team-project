@@ -113,7 +113,7 @@ public class ImportView extends JPanel implements GetAllSavedDecksViewModelListe
         refreshButton.addActionListener(evt -> getAllSavedDecksController.execute());
 
         // Create home button
-        JButton homeButton = new FormattedButton("Home");
+        JButton homeButton = new FormattedButton();
         homeButton.setEnabled(true); // Enable button by default
         homeButton.addActionListener(evt -> getAllDecksController.execute());
 

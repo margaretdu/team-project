@@ -22,7 +22,9 @@ public class SaveDeckInteractor implements SaveDeckInputBoundary {
             deckPresenter.prepareFailView("Deck could not be found. ");
             return;
         }
-        boolean created = deckDataAccessObject.save(deck, deck.getName());
+        boolean created;
+        if (saveDeckInputData.getIsName()) { created = deckDataAccessObject.save(deck, deck.getName());}
+        else { created = deckDataAccessObject.saveByPath(deck, deck.getName(), saveDeckInputData.getPath());}
         if (!created) {
             deckPresenter.prepareFailView("File with this deck's name cannot be created. ");
             return;

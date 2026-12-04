@@ -16,6 +16,7 @@ import view.FormattedButton;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
+import javax.swing.filechooser.FileSystemView;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.Map;
@@ -27,7 +28,7 @@ import java.util.List;
 public class DeckView extends JPanel implements GetDeckViewModelListener, SaveDeckViewModelListener {
 
     private final GetDeckViewModel getDeckViewModel;
-    private final SaveDeckViewModel saveDeckViewModel;
+    private SaveDeckViewModel saveDeckViewModel;
     private final DefaultListModel<SwingDeck> deckModel = new DefaultListModel<>();
 
     private final JLabel deckName = new JLabel();
@@ -45,12 +46,9 @@ public class DeckView extends JPanel implements GetDeckViewModelListener, SaveDe
     private SaveDeckController saveDeckController = null;
     private DeleteFlashcardController deleteFlashcardController = null;
 
-    public DeckView(GetDeckViewModel getDeckViewModel, SaveDeckViewModel saveDeckViewModel) {
+    public DeckView(GetDeckViewModel getDeckViewModel) {
         this.getDeckViewModel = getDeckViewModel;
         this.getDeckViewModel.addListener(this);
-
-        this.saveDeckViewModel = saveDeckViewModel;
-        this.saveDeckViewModel.addListener(this);
 
         createDeckView();
     }
@@ -78,6 +76,17 @@ public class DeckView extends JPanel implements GetDeckViewModelListener, SaveDe
         JButton save = new FormattedButton("Export");
         save.addActionListener(evt -> saveDeckController.execute(deckName.getText()));
 
+        JButton saveByPath = new FormattedButton("Export As");
+        saveByPath.addActionListener(evt -> {
+            JFileChooser fileChooser = new JFileChooser(FileSystemView.getFileSystemView().getHomeDirectory());
+            fileChooser.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
+            int result = fileChooser.showSaveDialog(null);
+            if (result == JFileChooser.APPROVE_OPTION) {
+                saveDeckController.executeByPath(fileChooser.getSelectedFile().getName(),
+                        fileChooser.getSelectedFile().getParent());
+            }
+        });
+
         delete.setEnabled(false);
 
         JPanel buttons = new JPanel();
@@ -90,6 +99,8 @@ public class DeckView extends JPanel implements GetDeckViewModelListener, SaveDe
         buttons.add(add);
         buttons.add(Box.createVerticalStrut(10));
         buttons.add(save);
+        buttons.add(Box.createVerticalStrut(10));
+        buttons.add(saveByPath);
         buttons.add(Box.createVerticalStrut(10));
         buttons.add(delete);
 
@@ -278,6 +289,11 @@ public class DeckView extends JPanel implements GetDeckViewModelListener, SaveDe
 
     public void setDeleteFlashcardController(DeleteFlashcardController deleteFlashcardController) {
         this.deleteFlashcardController = deleteFlashcardController;
+    }
+
+    public void addSaveDeckViewModel(SaveDeckViewModel saveDeckViewModel) {
+        this.saveDeckViewModel = saveDeckViewModel;
+        this.saveDeckViewModel.addListener(this);
     }
 
     private void showDefinePopup(Component invoker, int x, int y, String word) {

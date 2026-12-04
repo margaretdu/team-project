@@ -111,16 +111,14 @@ public class AppBuilder {
 
     public AppBuilder addHomescreenView() {
         getAllDecksViewModel = new GetAllDecksViewModel();
-        saveDeckViewModel = new SaveDeckViewModel();
-        homescreenView = new HomescreenView(getAllDecksViewModel, saveDeckViewModel);
+        homescreenView = new HomescreenView(getAllDecksViewModel);
         cardPanel.add(homescreenView, GetAllDecksViewModel.VIEW_NAME);
         return this;
     }
 
     public AppBuilder addDeckView() {
         getDeckViewModel = new GetDeckViewModel();
-        saveDeckViewModel = new SaveDeckViewModel();
-        deckView = new DeckView(getDeckViewModel, saveDeckViewModel);
+        deckView = new DeckView(getDeckViewModel);
         cardPanel.add(deckView, GetDeckViewModel.VIEW_NAME);
         return this;
     }
@@ -210,14 +208,23 @@ public class AppBuilder {
     }
 
     public AppBuilder addSaveDeckUseCase() {
+        saveDeckViewModel = new SaveDeckViewModel();
+        deckView.addSaveDeckViewModel(saveDeckViewModel);
+        deckView.setSaveDeckController(buildSaveDeckController(saveDeckViewModel));
+
+        saveDeckViewModel = new SaveDeckViewModel();
+        homescreenView.addSaveDeckViewModel(saveDeckViewModel);
+        homescreenView.setSaveDeckController(buildSaveDeckController(saveDeckViewModel));
+
+        return this;
+    }
+
+    public SaveDeckController buildSaveDeckController(SaveDeckViewModel saveDeckViewModel) {
         final SaveDeckOutputBoundary saveDeckOutputBoundary = new SaveDeckPresenter(saveDeckViewModel);
         final SaveDeckInputBoundary saveDeckInteractor = new SaveDeckInteractor(fileDataAccessObject,
                 saveDeckOutputBoundary);
 
-        SaveDeckController controller = new SaveDeckController(saveDeckInteractor);
-        deckView.setSaveDeckController(controller);
-        homescreenView.setSaveDeckController(controller);
-        return this;
+        return new SaveDeckController(saveDeckInteractor);
     }
 
     public AppBuilder addGetAllSavedDecksUseCase() {

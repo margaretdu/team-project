@@ -37,6 +37,11 @@ public class FileDataAccessObject implements SaveDeckDataAccessInterface,
     }
 
     @Override
+    public boolean saveByPath(Deck deck, String filename, String directoryPath) {
+        return jsonDataAccessObject.save(deck, filename + FILE_EXTENSION, Path.of(directoryPath));
+    }
+
+    @Override
     public Deck getDeck(String name) {
         return deckDataAccessObject.getDeck(name);
     }

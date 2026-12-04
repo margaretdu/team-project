@@ -16,6 +16,7 @@ import interface_adapter.save_deck.SaveDeckViewModelListener;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
+import javax.swing.filechooser.FileSystemView;
 import java.awt.*;
 import java.util.Map;
 
@@ -25,7 +26,7 @@ import java.util.Map;
 public class HomescreenView extends JPanel implements GetAllDecksViewModelListener, SaveDeckViewModelListener {
 
     private final GetAllDecksViewModel getAllDecksViewModel;
-    private final SaveDeckViewModel saveDeckViewModel;
+    private SaveDeckViewModel saveDeckViewModel;
 
     // Used for the scroll pane
     private final DefaultListModel<SwingDeck> deckListModel = new DefaultListModel<>();
@@ -40,6 +41,7 @@ public class HomescreenView extends JPanel implements GetAllDecksViewModelListen
     private final JButton importButton;
     private final JButton deleteButton;
     private final JButton exportButton;
+    private final JButton exportAsButton;
 
     // controllers
     private GetDeckController getDeckController = null;
@@ -63,13 +65,9 @@ public class HomescreenView extends JPanel implements GetAllDecksViewModelListen
         public int getCount() { return count; }
     }
 
-    public HomescreenView(GetAllDecksViewModel getAllDecksViewModel,
-                          SaveDeckViewModel saveDeckViewModel) {
+    public HomescreenView(GetAllDecksViewModel getAllDecksViewModel) {
         this.getAllDecksViewModel = getAllDecksViewModel;
         this.getAllDecksViewModel.addListener(this);
-
-        this.saveDeckViewModel = saveDeckViewModel;
-        this.saveDeckViewModel.addListener(this);
 
         this.centerPanel.setOpaque(false);
         this.centerPanel.setBorder(BorderFactory.createEmptyBorder(10, 100, 10, 100));
@@ -151,7 +149,20 @@ public class HomescreenView extends JPanel implements GetAllDecksViewModelListen
         exportButton.addActionListener(evt ->
                 saveDeckController.execute(deckList.getSelectedValue().getName()));
 
-        // enable viewButton, studyButton, deleteButton, and exportButton when a Deck is selected
+        // export as button
+        exportAsButton = new FormattedButton("Export As");
+        exportAsButton.setEnabled(false); // Disable button until an item is selected
+        exportAsButton.addActionListener(evt -> {
+            JFileChooser fileChooser = new JFileChooser(FileSystemView.getFileSystemView().getHomeDirectory());
+            fileChooser.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
+            int result = fileChooser.showSaveDialog(null);
+            if (result == JFileChooser.APPROVE_OPTION) {
+                saveDeckController.executeByPath(fileChooser.getSelectedFile().getName(),
+                        fileChooser.getSelectedFile().getParent());
+            }
+        });
+
+        // enable viewButton, studyButton, deleteButton, exportButton, and exportAsButton when a Deck is selected
         deckList.addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting()) {
                 boolean selected = deckList.getSelectedValue() != null;
@@ -160,6 +171,7 @@ public class HomescreenView extends JPanel implements GetAllDecksViewModelListen
                 studyButton.setEnabled(selected);
                 deleteButton.setEnabled(selected);
                 exportButton.setEnabled(selected);
+                exportAsButton.setEnabled(selected);
             }
         });
 
@@ -175,6 +187,8 @@ public class HomescreenView extends JPanel implements GetAllDecksViewModelListen
         footerPanel.add(deleteButton);
         footerPanel.add(Box.createHorizontalStrut(10));
         footerPanel.add(exportButton);
+        footerPanel.add(Box.createHorizontalStrut(10));
+        footerPanel.add(exportAsButton);
 
         footerPanel.add(Box.createHorizontalGlue());
         footerPanel.add(viewButton);
@@ -297,6 +311,11 @@ public class HomescreenView extends JPanel implements GetAllDecksViewModelListen
 
     public void setSaveDeckController(SaveDeckController saveDeckController) {
         this.saveDeckController = saveDeckController;
+    }
+
+    public void addSaveDeckViewModel(SaveDeckViewModel saveDeckViewModel) {
+        this.saveDeckViewModel = saveDeckViewModel;
+        this.saveDeckViewModel.addListener(this);
     }
 
     public void initialExecuteGetAllDecks() {

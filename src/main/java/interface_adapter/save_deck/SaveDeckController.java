@@ -23,4 +23,10 @@ public class SaveDeckController {
 
         saveDeckInteractor.execute(saveDeckInputData);
     }
+
+    public void executeByPath(String deckName, String path) {
+        final SaveDeckInputData saveDeckInputData = new SaveDeckInputData(deckName, path);
+
+        saveDeckInteractor.execute(saveDeckInputData);
+    }
 }
