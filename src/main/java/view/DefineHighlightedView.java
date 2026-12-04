@@ -77,8 +77,10 @@ public class DefineHighlightedView extends JPanel implements ActionListener, Def
     }
 
     private void renderDialog() {
-        popup_dialog = new JDialog((Frame) null, "Definition");
-        popup_dialog.setContentPane(this);
+        if (popup_dialog == null) {
+            popup_dialog = new JDialog((Frame) null, "Definition");
+            popup_dialog.setContentPane(this);
+        }
 
         popup_dialog.pack();
         popup_dialog.setLocation(MouseInfo.getPointerInfo().getLocation());
