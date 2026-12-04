@@ -7,6 +7,7 @@ import javax.swing.border.EmptyBorder;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.net.URL;
 
 /**
  * DefineHighlighted view.
@@ -80,6 +81,14 @@ public class DefineHighlightedView extends JPanel implements ActionListener, Def
         popup_dialog.setContentPane(this);
 
         popup_dialog.pack();
+        popup_dialog.setLocation(MouseInfo.getPointerInfo().getLocation());
+
+        // set popup icon image
+        URL iconURL = getClass().getResource("/StudyWizardIcon.png");
+        if (iconURL != null) {
+            ImageIcon icon = new ImageIcon(iconURL);
+            popup_dialog.setIconImage(icon.getImage());
+        }
 
         popup_dialog.setVisible(true);
         popup_dialog.toFront();
