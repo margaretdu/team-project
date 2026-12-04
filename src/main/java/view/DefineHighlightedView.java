@@ -30,7 +30,6 @@ public class DefineHighlightedView extends JPanel implements ActionListener, Def
 
         fillLabelText(state);
         renderLabels();
-
     }
 
     @Override
@@ -38,13 +37,7 @@ public class DefineHighlightedView extends JPanel implements ActionListener, Def
         DefineHighlightedState state = defineHighlightedViewModel.getState();
         fillLabelText(state);
         renderLabels();
-
-        popup_dialog = new JDialog((Frame) null, state.getWord());
-        popup_dialog.setContentPane(this);
-
-        popup_dialog.setVisible(true);
-        popup_dialog.toFront();
-        popup_dialog.setSize(300, 100);
+        renderDialog();
     }
 
     @Override
@@ -62,19 +55,34 @@ public class DefineHighlightedView extends JPanel implements ActionListener, Def
 
         this.title_label.setText("Definition of " + word + ":");
         this.definition.setText(definition);
+    }
 
+    private void renderLabels() {
         this.setLayout(new BorderLayout(50, 7));
         this.setBorder(new EmptyBorder(20, 20, 20, 20));
         this.setBackground(AppTheme.BG_COLOR);
         this.add(title_label, BorderLayout.NORTH);
         this.add(this.definition, BorderLayout.CENTER);
-    }
 
-    private void renderLabels() {
+        // title label formatting
         title_label.setFont(new Font(AppTheme.FONT_NAME, Font.BOLD, AppTheme.FONT_SIZE_TITLE));
         title_label.setForeground(AppTheme.TEXT_PRIMARY);
 
+        // definition text area formatting
         definition.setFont(new Font(AppTheme.FONT_NAME, Font.BOLD, AppTheme.FONT_SIZE_SMALL));
         definition.setForeground(AppTheme.TEXT_PRIMARY);
+        definition.setEditable(false);
+        definition.setColumns(30);
     }
+
+    private void renderDialog() {
+        popup_dialog = new JDialog((Frame) null, "Definition");
+        popup_dialog.setContentPane(this);
+
+        popup_dialog.pack();
+
+        popup_dialog.setVisible(true);
+        popup_dialog.toFront();
+    }
+
 }
