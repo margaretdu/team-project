@@ -314,10 +314,8 @@ public class DeckView extends JPanel implements GetDeckViewModelListener, SaveDe
         defineWordItem.setOpaque(true);
 
         defineWordItem.addActionListener(event -> {
-            // TODO: call controller here to execute API use case
+            // call controller here to execute API use case
             this.defineHighlightedController.execute(word);
-
-            System.out.println("Dictionary API for " + word);
         });
 
         popupMenu.add(defineWordItem);
