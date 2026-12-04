@@ -31,7 +31,7 @@ public class DefineHighlightedInteractor implements DefineHighlightedInputBounda
                 defineHighlightedPresenter.prepareFailView("Word not found.");
             }
         } catch (Exception e) {
-            defineHighlightedPresenter.prepareFailView("Word not found: \"" + word + "\"");
+            defineHighlightedPresenter.prepareFailView(e.getMessage());
         }
 
     }

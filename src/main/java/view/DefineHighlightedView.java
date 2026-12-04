@@ -61,7 +61,7 @@ public class DefineHighlightedView extends JPanel implements ActionListener, Def
 
         } else {
             this.title_label.setText("Error defining word");
-            this.definition.setText("There was an error in defining this word: " + state.getError());
+            this.definition.setText(state.getError());
         }
     }
 
