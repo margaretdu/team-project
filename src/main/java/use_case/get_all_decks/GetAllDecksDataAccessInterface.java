@@ -16,7 +16,7 @@ public interface GetAllDecksDataAccessInterface {
 
     /**
      * Checks if there are any available flashcard decks.
-     * @return true if there are no available flashcard decks and false otherwise.
+     * @return false if there are available flashcard decks and true otherwise.
      */
     boolean noAvailableDecks();
 }

@@ -6,12 +6,17 @@ import interface_adapter.get_deck.GetDeckController;
 import interface_adapter.get_deck.deck_view.GetDeckState;
 import interface_adapter.get_deck.deck_view.GetDeckViewModel;
 import interface_adapter.get_deck.deck_view.GetDeckViewModelListener;
+import interface_adapter.save_deck.SaveDeckController;
+import interface_adapter.save_deck.SaveDeckState;
+import interface_adapter.save_deck.SaveDeckViewModel;
+import interface_adapter.save_deck.SaveDeckViewModelListener;
 import interface_adapter.delete_flashcard.DeleteFlashcardController;
 import view.AppTheme;
 import view.FormattedButton;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
+import javax.swing.filechooser.FileSystemView;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.Map;
@@ -20,9 +25,10 @@ import java.util.List;
 /**
  * The View for when the user is viewing a Deck.
  */
-public class DeckView extends JPanel implements GetDeckViewModelListener {
+public class DeckView extends JPanel implements GetDeckViewModelListener, SaveDeckViewModelListener {
 
     private final GetDeckViewModel getDeckViewModel;
+    private SaveDeckViewModel saveDeckViewModel;
     private final DefaultListModel<SwingDeck> deckModel = new DefaultListModel<>();
 
     private final JLabel deckName = new JLabel();
@@ -37,6 +43,7 @@ public class DeckView extends JPanel implements GetDeckViewModelListener {
     private GetDeckController getDeckController = null;
     private GetAllDecksController getAllDecksController = null;
     private CreateFlashcardController createFlashcardController = null;
+    private SaveDeckController saveDeckController = null;
     private DeleteFlashcardController deleteFlashcardController = null;
 
     public DeckView(GetDeckViewModel getDeckViewModel) {
@@ -66,6 +73,20 @@ public class DeckView extends JPanel implements GetDeckViewModelListener {
         JButton add = new FormattedButton("Add");
         add.addActionListener(evt -> createFlashcardController.switchToCreateFlashcardView(deckName.getText()));
 
+        JButton save = new FormattedButton("Export");
+        save.addActionListener(evt -> saveDeckController.execute(deckName.getText()));
+
+        JButton saveByPath = new FormattedButton("Export As");
+        saveByPath.addActionListener(evt -> {
+            JFileChooser fileChooser = new JFileChooser(FileSystemView.getFileSystemView().getHomeDirectory());
+            fileChooser.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
+            int result = fileChooser.showSaveDialog(null);
+            if (result == JFileChooser.APPROVE_OPTION) {
+                saveDeckController.executeByPath(fileChooser.getSelectedFile().getName(),
+                        fileChooser.getSelectedFile().getParent());
+            }
+        });
+
         delete.setEnabled(false);
 
         JPanel buttons = new JPanel();
@@ -76,6 +97,10 @@ public class DeckView extends JPanel implements GetDeckViewModelListener {
         buttons.add(study);
         buttons.add(Box.createVerticalStrut(10));
         buttons.add(add);
+        buttons.add(Box.createVerticalStrut(10));
+        buttons.add(save);
+        buttons.add(Box.createVerticalStrut(10));
+        buttons.add(saveByPath);
         buttons.add(Box.createVerticalStrut(10));
         buttons.add(delete);
 
@@ -226,6 +251,18 @@ public class DeckView extends JPanel implements GetDeckViewModelListener {
         }
     }
 
+    @Override
+    public void saveUpdate() {
+        SaveDeckState state = saveDeckViewModel.getState();
+
+        if (state.getSuccess()) {
+            JOptionPane.showMessageDialog(this, state.getSuccessString());
+        }
+        else {
+            JOptionPane.showMessageDialog(this, state.getDeckError());
+        }
+    }
+
     private void updateDeckModel(List<Map<String, String>> list) {
         for (Map<String, String> card : list) {
             for (Map.Entry<String, String> info : card.entrySet()) {
@@ -246,8 +283,17 @@ public class DeckView extends JPanel implements GetDeckViewModelListener {
         this.createFlashcardController = createFlashcardController;
     }
 
+    public void setSaveDeckController(SaveDeckController saveDeckController) {
+        this.saveDeckController = saveDeckController;
+    }
+
     public void setDeleteFlashcardController(DeleteFlashcardController deleteFlashcardController) {
         this.deleteFlashcardController = deleteFlashcardController;
+    }
+
+    public void addSaveDeckViewModel(SaveDeckViewModel saveDeckViewModel) {
+        this.saveDeckViewModel = saveDeckViewModel;
+        this.saveDeckViewModel.addListener(this);
     }
 
     private void showDefinePopup(Component invoker, int x, int y, String word) {

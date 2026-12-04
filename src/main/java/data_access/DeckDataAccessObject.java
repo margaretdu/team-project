@@ -1,6 +1,7 @@
 package data_access;
 
 import entity.Deck;
+import entity.DeckFactory;
 import entity.Flashcard;
 import org.json.JSONException;
 import use_case.create_deck.CreateDeckDataAccessInterface;
@@ -11,6 +12,7 @@ import use_case.get_all_decks.GetAllDecksDataAccessInterface;
 import use_case.get_deck.GetDeckDataAccessInterface;
 
 import java.io.File;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.ArrayList;
 
@@ -24,13 +26,19 @@ public class DeckDataAccessObject implements CreateDeckDataAccessInterface,
                                             DeleteFlashcardDataAccessInterface,
                                             DeleteDeckDataAccessInterface {
 
-    private List<Deck> decks;
+    private final JSONDataAccessObject jsonDataAccessObject;
+    private final List<Deck> decks;
+    private final DeckFactory deckFactory;
+    private final Path directory;
     private static final String FILE_EXTENSION = ".json";
 
-    public DeckDataAccessObject() {
+    public DeckDataAccessObject(DeckFactory deckFactory) {
+        this.jsonDataAccessObject = new JSONDataAccessObject(deckFactory);
         this.decks = new ArrayList<>();
+        this.deckFactory = deckFactory;
+        this.directory = Path.of("saved_decks");
 
-        File folder = new File(FileDataAccessObject.DIRECTORY.toString());
+        File folder = new File(directory.toString());
         if (!folder.exists() || !folder.isDirectory()) { return; }
 
         File[] files = folder.listFiles();
@@ -41,7 +49,7 @@ public class DeckDataAccessObject implements CreateDeckDataAccessInterface,
                 String name = file.getName();
 
                 try {
-                    Deck deck = FileDataAccessObject.get(name);
+                    Deck deck = jsonDataAccessObject.get(directory.resolve(name));
 
                     if (deck != null) {
                         this.decks.add(deck);
@@ -49,7 +57,6 @@ public class DeckDataAccessObject implements CreateDeckDataAccessInterface,
                 } catch (JSONException ex) { /* If unable to parse JSON do not add deck */ }
             }
         }
-
     }
 
     @Override
@@ -63,7 +70,7 @@ public class DeckDataAccessObject implements CreateDeckDataAccessInterface,
     @Override
     public void save(Deck deck) {
         this.decks.add(deck);
-        FileDataAccessObject.save(deck, deck.getName() + FILE_EXTENSION);
+        jsonDataAccessObject.save(deck, deck.getName() + FILE_EXTENSION, directory);
     }
 
     @Override
@@ -90,7 +97,7 @@ public class DeckDataAccessObject implements CreateDeckDataAccessInterface,
         if (!existsByName(name)) { return; }
         Deck deck = getDeck(name);
         deck.addFlashcard(flashcard);
-        FileDataAccessObject.save(deck, deck.getName() + FILE_EXTENSION);
+        jsonDataAccessObject.save(deck, deck.getName() + FILE_EXTENSION, directory);
     }
 
     @Override
@@ -108,6 +115,10 @@ public class DeckDataAccessObject implements CreateDeckDataAccessInterface,
         return existsByName(name);
     }
 
+    public DeckFactory getDeckFactory() {
+        return this.deckFactory;
+    }
+
     @Override
     public void deleteFlashcard(String deckName, String question) {
         Deck deck = getDeck(deckName);
@@ -115,12 +126,12 @@ public class DeckDataAccessObject implements CreateDeckDataAccessInterface,
         if (deck != null) {
             deck.removeFlashcard(question);
         }
-        FileDataAccessObject.save(deck, deck.getName() + FILE_EXTENSION);
+        jsonDataAccessObject.save(deck, deck.getName() + FILE_EXTENSION, directory);
     }
 
     @Override
     public void deleteDeck(String name) {
         decks.removeIf(deck -> deck.getName().equals(name));
-        FileDataAccessObject.deleteDeck(name);
+        jsonDataAccessObject.deleteDeck(name, directory);
     }
 }
