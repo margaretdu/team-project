@@ -281,7 +281,7 @@ Export Flashcards
 
 ---
 ## API Usage
-**API Name:**
+**API Name:** FreeDictionaryAPI
 
 **Documentation:** [Link](https://github.com/meetDeveloper/freeDictionaryAPI)
 
