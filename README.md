@@ -227,8 +227,29 @@ This was included as one use case since the same interactor and logic is used fo
 Import Flashcards
 ### Use Case 13
 Export Flashcards
-### Use Case 14
-Define word (Dictionary API)
+### Use Case 14: Define Highlighted word (Dictionary API)
+**Lead:** Margaret Du
+**Success outcome:** The user can define highlighted words
+
+<details>
+<summary>Detailed Use Case</summary>
+
+**Primary Actor:** User looking to define a highlighted word
+
+**Preconditions:** User is looking at a deck and the flashcards said deck contains
+
+**Trigger:** the User right clicks the word, and selects "Define [word]" from the menu
+
+**Main success scenario:**
+1. User is looking at a deck
+2. User can right click a word they don't know
+3. User sees a button that says Define Highlighted
+4. User presses the button
+5. A popup appears with the word and its definition
+
+**Extensions:**
+- 5a. If there are any errors in defining the word (ex. the word is not known) the popup should relay that information to the user
+</details>
 
 
 ---
@@ -237,7 +258,7 @@ Define word (Dictionary API)
 |-------------|--------------|
 | Maria | [User Story 1:](#user-story-1) Part a) Create and Delete |
 | Janica | [User Story 2](#user-story-2): View and Study flashcards and decks <br/> + get word from flashcard on right-click in GUI for [User Story 3](#user-story-3)|
-| Margaret | [User Story 3](#user-story-3): Dictionary API, [User Story 1](#user-story-1): Part b) Edit |
+| Margaret | [User Story 3](#user-story-3): Dictionary API |
 | Roy | [User Story 4](#user-story-4): Data persistence: Import and Export |
 ---
 ## Entities
@@ -262,9 +283,10 @@ Define word (Dictionary API)
 ## API Usage
 **API Name:**
 
-**Documentation:** [Link]
+**Documentation:** [Link](https://github.com/meetDeveloper/freeDictionaryAPI)
 
 **How it is used in the program:**
+Used in the DefineHighlighted use case to help users define words in their flashcards.
 
 ---
 ## Design Diagrams
